@@ -299,6 +299,17 @@
   transform: translateY(-6px) rotate(-45deg);
 }
 
+/* Between the hamburger and 1300px the full menu, the lockup and the CTA
+   button do not fit together: the brand shrank to 65px and its wordmark, squashed
+   from 204px to 50-200px, ran under the first menu item. Without the button
+   everything fits down to 1081px. The menu keeps its own contact link, and the
+   page keeps its CTAs. Measured 1.12.2026. */
+@media (min-width: 1081px) and (max-width: 1300px) {
+  .header__cta {
+    display: none;
+  }
+}
+
 @media (max-width: 1080px) {
   .header__toggle {
     display: inline-flex;
@@ -424,7 +435,14 @@
 .hero__copy {
   grid-column: 2;
   grid-row: 1;
-  padding-block-end: clamp(2rem, 6vw, 5rem);
+  /* Clears the orange strip. The strip sits 2rem-5rem (7vh) above the
+     hero's bottom and is rotated, so it is lowest under this column. The old
+     padding (2rem-5rem by 6vw) scaled with width while the strip scales with
+     height, and the main button sat under the strip at most laptop sizes
+     (1366x700, 1440x700, 1100 at any height). Tied to the same 7vh as the
+     strip, the buttons clear it by ~24px at every size from 901 to 1920 wide
+     and 600 to 1080 high, measured 1.12.2026. */
+  padding-block-end: calc(clamp(2rem, 7vh, 5rem) + 5.25rem);
 }
 .hero__copy > * + * {
   margin-block-start: 1.4rem;
