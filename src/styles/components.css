@@ -3092,3 +3092,195 @@ a:focus-visible .arrow-chip {
   font-weight: 700;
   color: var(--orange-ink);
 }
+
+/* ---------- reviews: what clients wrote on Google ------------------------- */
+
+/* Stars take the accent: a rating is the one figure on the card the eye should
+   land on first. currentColor, so the badge and the cards can tint them. */
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--orange-500);
+  line-height: 0;
+}
+.stars svg {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  fill: currentColor;
+}
+.stars--sm svg {
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+}
+
+/* Hero: the badge shares the top row with the name, so it adds no height.
+   Under the buttons it was hidden by the orange strip at laptop widths,
+   where the hero's height is capped and the strip covers its lower edge.
+   On a narrow column it wraps to a line of its own. */
+.hero__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+.hero__top .hero__eyebrow {
+  flex: 1 1 auto;
+  min-inline-size: 8rem;
+  /* A paragraph margin collapses in normal flow but not inside a flex row,
+     where it would add 17px to the hero. */
+  margin: 0;
+}
+.rbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgb(43 0 56 / 0.05);
+  transition: border-color 0.28s var(--ease);
+}
+.rbadge:hover {
+  border-color: var(--purple-300);
+}
+.rbadge:focus-visible {
+  outline: 3px solid var(--purple-500);
+  outline-offset: 3px;
+}
+.rbadge__score {
+  font-weight: 800;
+  color: var(--plum);
+}
+
+/* Section head: the title on one side, the score on the other, so the number
+   that sums the rail is read before the rail. */
+.reviews__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+}
+.reviews__lead {
+  margin-block-start: 0.85rem;
+  max-inline-size: 46ch;
+  color: var(--ink-soft);
+}
+.rsum {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 1rem 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  text-decoration: none;
+  color: var(--ink-soft);
+  box-shadow: 0 1px 2px rgb(43 0 56 / 0.05);
+  transition: border-color 0.28s var(--ease);
+}
+.rsum:hover {
+  border-color: var(--purple-300);
+}
+.rsum:focus-visible {
+  outline: 3px solid var(--purple-500);
+  outline-offset: 3px;
+}
+.rsum__score {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--plum);
+}
+.rsum__count {
+  font-size: 0.9rem;
+}
+.rsum__go {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--orange-ink);
+}
+
+.reviews__rail {
+  margin-block-start: 2.25rem;
+}
+.rcard {
+  flex: 0 0 auto;
+  inline-size: 300px;
+  scroll-snap-align: center;
+}
+.rcard__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  block-size: 100%;
+  margin: 0;
+  padding: 1.25rem 1.25rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--white);
+  box-shadow: 0 1px 2px rgb(43 0 56 / 0.05);
+}
+.rcard__text {
+  /* Takes the slack, so the name sits on the same baseline on every card. */
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.rcard__by {
+  display: grid;
+  gap: 0.1rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--line);
+}
+.rcard__name {
+  font-weight: 700;
+  color: var(--plum);
+}
+.rcard__src {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 860px) {
+  .rcard {
+    inline-size: min(80vw, 300px);
+  }
+  .reviews__head {
+    align-items: stretch;
+  }
+  .rsum {
+    grid-template-columns: auto auto;
+    justify-items: start;
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.85rem 1.1rem;
+  }
+  .rsum__score {
+    grid-row: span 3;
+  }
+}
+
+/* In the hero's top row the badge must not be taller than the eyebrow line,
+   or it pushes the buttons into the strip at 1100px. Compact, and on a wide
+   column its overhang is taken back with negative margins. */
+.hero__top .rbadge {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+}
+.hero__top .rbadge .stars svg {
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+}
+@media (min-width: 861px) {
+  .hero__top .rbadge {
+    margin-block: -0.45rem;
+  }
+}

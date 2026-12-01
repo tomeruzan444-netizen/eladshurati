@@ -19,6 +19,7 @@ import {
 import { applyCorrections } from './lib/corrections.mjs'
 import { testimonials, clips } from './lib/testimonials.mjs'
 import { press } from './lib/press.mjs'
+import { reviews, reviewBadge } from './lib/reviews.mjs'
 import { minifyCss, minifyHtml } from './lib/minify.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
@@ -129,7 +130,9 @@ function homePage(page, ctx) {
         </svg>
         <div class="container hero__grid">
           <div class="hero__copy hero-intro">
-            <p class="hero__eyebrow" style="--i:0">${esc(kicker)}${icons.arrowDown}</p>
+            ${ctx.reviewBadge
+              ? `<div class="hero__top" style="--i:0"><p class="hero__eyebrow">${esc(kicker)}${icons.arrowDown}</p>${ctx.reviewBadge}</div>`
+              : `<p class="hero__eyebrow" style="--i:0">${esc(kicker)}${icons.arrowDown}</p>`}
             <h1 class="hero__title" data-split-lines style="--i:1">${esc(title)}</h1>
             ${sub ? `<p class="hero__lead" style="--i:2">${esc(sub)}</p>` : ''}
             <div class="hero__actions" style="--i:3">
@@ -213,6 +216,8 @@ function homePage(page, ctx) {
       ${ctx.latestPosts()}
 
       ${ctx.press || ''}
+
+      ${ctx.reviews || ''}
 
       <section class="section section--mist" id="contact">
         <div class="container contact-grid">
@@ -489,6 +494,11 @@ const main = async () => {
   const pressItems = existsSync(path.join(ROOT, 'content', 'press.json'))
     ? await read('press.json')
     : []
+  // Google reviews, copied verbatim from Elad's Business Profile. See
+  // scripts/lib/reviews.mjs for the rules that file follows.
+  const reviewData = existsSync(path.join(ROOT, 'content', 'reviews.json'))
+    ? await read('reviews.json')
+    : null
   const lookup = byPath(pages)
 
   await rm(OUT, { recursive: true, force: true })
@@ -520,6 +530,8 @@ const main = async () => {
     projects,
     portrait,
     press: pressHtml,
+    reviews: reviews(reviewData),
+    reviewBadge: reviewBadge(reviewData),
     img(src) {
       if (src?.startsWith('/wp-content/')) return manifest[site.origin + src] || src
       return manifest[src] || src
