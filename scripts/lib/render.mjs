@@ -16,6 +16,9 @@ export const site = {
   whatsapp: 'https://wa.me/972527075029?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%A9%D7%99%D7%97%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99',
   instagram: 'https://www.instagram.com/elad_shurati',
   facebook: 'https://www.facebook.com/eladshurati/',
+  // Supplied by Tomer on 4.12.2026. The capture had no LinkedIn address (the
+  // WordPress icon was an anchor with no href), so this is not from WordPress.
+  linkedin: 'https://www.linkedin.com/in/elad-shurati-4619a713b/',
   // Search Console ownership is verified by this tag on every live page. Drop
   // it at cutover and the property loses verification exactly when it is
   // needed to watch the migration. Never change this value.
@@ -174,6 +177,7 @@ export function footer(nav, groups, jsUrl = '/assets/js/site.js') {
               <a href="${site.whatsapp}" target="_blank" rel="noopener" aria-label="וואטסאפ">${social.whatsapp}</a>
               <a href="${site.instagram}" target="_blank" rel="noopener" aria-label="אינסטגרם">${social.instagram}</a>
               <a href="${site.facebook}" target="_blank" rel="noopener" aria-label="פייסבוק">${social.facebook}</a>
+              <a href="${site.linkedin}" target="_blank" rel="noopener" aria-label="לינקדאין">${social.linkedin}</a>
             </div>
           </div>
           ${col('שירותים', groups.services)}

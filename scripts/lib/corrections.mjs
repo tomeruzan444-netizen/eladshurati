@@ -1911,16 +1911,18 @@ export function applyCorrections(pages) {
    * the two that WordPress linked in its header and footer social icons, and
    * the two in `site` that the footer here still renders.
    *
-   * Deliberately left out: LinkedIn. WordPress showed a LinkedIn icon on the
-   * service pages, but the anchor had no href — there is no profile address in
-   * the capture, and one is not guessed. WhatsApp is a contact channel, not a
-   * profile. Add any other network only once its address is supplied.
+   * LinkedIn was left out at first: WordPress showed a LinkedIn icon on the
+   * service pages, but the anchor had no href, so there was no address in the
+   * capture and none was guessed. Tomer supplied the profile on 4.12.2026 and
+   * it was added here and to the footer together. WhatsApp is a contact
+   * channel, not a profile. Add any other network only once its address is
+   * supplied.
    *
    * Only the node that defines #person (it carries a name) is touched, not the
    * references to it. Authored pages copy this node from the corrected home
    * page, so they inherit it without a second rule.
    */
-  const SAME_AS = [site.facebook, site.instagram]
+  const SAME_AS = [site.facebook, site.instagram, site.linkedin]
   const PERSON_ID = 'https://elad-digital.co.il/#person'
   // One defining node on each of the 63 captured pages.
   const SAME_AS_EXPECTED = 63
