@@ -13,6 +13,10 @@
  */
 
 import { site } from './render.mjs'
+import faqBlocksA from './faq-blocks/a.mjs'
+import faqBlocksB from './faq-blocks/b.mjs'
+import faqBlocksC from './faq-blocks/c.mjs'
+import faqBlocksD from './faq-blocks/d.mjs'
 
 const HEB = '֐-׿'
 
@@ -1787,6 +1791,27 @@ export const faqAdds = [
   },
 ]
 
+/* ------------------------------------- FAQ blocks for pages with none */
+
+/**
+ * בלוק "שאלות ותשובות" חדש לעמוד שהועבר ולא היה בו בכלל.
+ *
+ * נוסף ב-7.12.2026, לבקשת תומר: 22 עמודים בלי שאלות ותשובות בסוף העמוד קיבלו
+ * 8-13 שאלות כל אחד. `faqAdds` יודע רק להוסיף לבלוק קיים, ולכן זה מנגנון נפרד.
+ *
+ * הבלוק נכנס עם כותרת H2 "שאלות ותשובות", כמו בעמודים שנלכדו עם שאלות, לפני
+ * הבלוק שסוגר את גוף העמוד: בלוק התבנית בעמודים, ו"שתפ\י את המאמר" בפוסטים.
+ * אם בעמוד כבר יש בלוק faq, או שנקודת העיגון חסרה או כפולה, הבנייה נעצרת.
+ *
+ * הסטייה מהמדריך מתועדת: `docs/content-guide.md` קובע 3-5 שאלות בעמוד חדש.
+ * כאן מדובר בעמודים שהועברו, ותומר ביקש במפורש 8-13. הכלל שבגללו המדריך קיים,
+ * שאף שאלה לא חוזרת על שאלה מעמוד אחר, נאכף למטה בזמן הבנייה.
+ *
+ * התוכן עצמו נמצא ב-`scripts/lib/faq-blocks/*.mjs`, קובץ לכל קבוצת עמודים, כדי
+ * שהקובץ הזה יישאר קריא. בלי מספרים, סיפורי לקוח או טענות רגולטוריות.
+ */
+export const faqBlocks = [...faqBlocksA, ...faqBlocksB, ...faqBlocksC, ...faqBlocksD]
+
 /* ------------------------------------------- lastmod per page */
 
 /**
@@ -1834,6 +1859,16 @@ export const lastmodFixes = {
     lastmod: '2026-12-05T05:30:00+02:00',
     why: 'פסקה על ייעוץ אסטרטגי מול ייעוץ נקודתי',
   },
+}
+
+// 7.12.2026: כל עמוד שקיבל בלוק שאלות ותשובות חדש (faqBlocks) השתנה באמת, ולכן
+// מקבל את תאריך השינוי. עמוד שכבר היה כאן שומר את הסיבה הקודמת ברשומה.
+for (const f of faqBlocks) {
+  const prev = lastmodFixes[f.page]
+  lastmodFixes[f.page] = {
+    lastmod: '2026-12-07T12:00:00+02:00',
+    why: (prev ? prev.why + '. ' : '') + `7.12: בלוק שאלות ותשובות חדש, ${f.items.length} שאלות`,
+  }
 }
 
 /* ------------------------------------------------------------- applier */
@@ -2062,6 +2097,56 @@ export function applyCorrections(pages) {
     return { ...p, blocks }
   })
 
+  // A whole new FAQ block for a captured page that had none, landed at the end
+  // of the body: before the template block on pages, before the share heading
+  // on posts.
+  const faqBlockApplied = []
+  corrected = corrected.map((p) => {
+    const key = decodeURIComponent(p.seo.path)
+    const entries = faqBlocks.filter((f) => f.page === key)
+    if (!entries.length) return p
+    if (entries.length > 1) throw new Error(`faqBlocks: ${key} has ${entries.length} entries; use one.`)
+    const [entry] = entries
+    if (p.blocks.some((b) => b.type === 'faq')) {
+      throw new Error(`faqBlocks "${entry.id}": ${key} already has a faq block. Use faqAdds instead.`)
+    }
+    if (entry.items.length < 8 || entry.items.length > 13) {
+      throw new Error(`faqBlocks "${entry.id}": ${entry.items.length} questions; the request was 8-13.`)
+    }
+    const isEnd = (b) => b.type === 'template' || (b.type === 'heading' && /^שתפ/.test(b.text || ''))
+    const ends = p.blocks.flatMap((b, i) => (isEnd(b) ? [i] : []))
+    if (!ends.length) throw new Error(`faqBlocks "${entry.id}": no end-of-body anchor on ${key}.`)
+    const cut = ends[0]
+    const blocks = [
+      ...p.blocks.slice(0, cut),
+      { type: 'heading', level: 2, text: 'שאלות ותשובות' },
+      { type: 'faq', items: entry.items },
+      ...p.blocks.slice(cut),
+    ]
+    faqBlockApplied.push(entry.id)
+    return { ...p, blocks }
+  })
+  {
+    // No question asked twice across the site: the reason the guide caps FAQs.
+    const norm = (q) => String(q || '').replace(/[?"'״׳\s.,]/g, '')
+    const seen = new Map()
+    for (const p of corrected) {
+      for (const b of p.blocks) {
+        if (b.type !== 'faq') continue
+        for (const i of b.items || []) {
+          const n = norm(i.q)
+          if (!seen.has(n)) seen.set(n, [])
+          seen.get(n).push(p.seo.path)
+        }
+      }
+    }
+    const ours = new Set(faqBlocks.flatMap((f) => f.items.map((i) => norm(i.q))))
+    const dup = [...seen].filter(([n, at]) => ours.has(n) && at.length > 1)
+    if (dup.length) {
+      throw new Error('faqBlocks: questions that appear on more than one page:\n  ' + dup.map(([n, at]) => `${n} (${at.map(decodeURIComponent).join(', ')})`).join('\n  '))
+    }
+  }
+
   // The real date a migrated page's content last changed, replacing the
   // WordPress capture stamp it would otherwise carry into the sitemap.
   const lastmodApplied = []
@@ -2233,6 +2318,10 @@ export function applyCorrections(pages) {
   if (missingFaqAdd.length) {
     throw new Error('FAQ additions reached no page: ' + missingFaqAdd.map((a) => `${a.id} (${a.page})`).join(', '))
   }
+  const missingFaqBlock = faqBlocks.filter((f) => !faqBlockApplied.includes(f.id))
+  if (missingFaqBlock.length) {
+    throw new Error('FAQ blocks reached no page: ' + missingFaqBlock.map((f) => `${f.id} (${f.page})`).join(', '))
+  }
   const missingLastmod = Object.keys(lastmodFixes).filter((k) => !lastmodApplied.includes(k))
   if (missingLastmod.length) {
     throw new Error('lastmod corrections target pages that no longer exist:\n  ' + missingLastmod.join('\n  '))
@@ -2240,6 +2329,6 @@ export function applyCorrections(pages) {
 
   return {
     pages: corrected,
-    report: { text: counts, seo: seoApplied.length, faq: faqApplied.length, faqAdds: faqAddApplied.length, lastmod: lastmodApplied.length, joins: joinApplied.length, blocks: blockApplied.length, alts: new Set(altApplied).size, inserts: insertApplied.length, author: authorFixed, sameAs: sameAsAdded },
+    report: { text: counts, seo: seoApplied.length, faq: faqApplied.length, faqAdds: faqAddApplied.length, faqBlocks: faqBlockApplied.length, lastmod: lastmodApplied.length, joins: joinApplied.length, blocks: blockApplied.length, alts: new Set(altApplied).size, inserts: insertApplied.length, author: authorFixed, sameAs: sameAsAdded },
   }
 }
