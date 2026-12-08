@@ -1,8 +1,11 @@
 /* ============================================================
    Components
-   The recurring motif is the arc from the logo mark: thin
-   concentric strokes behind the hero, quarter-arcs on cards and
-   badges, and a swept underline on key headings.
+   The recurring motif is the arc from the logo mark: the small
+   mark on eyebrows and link lists, and a swept underline on key
+   headings. The large concentric rings behind the page hero, the
+   CTA band, the panels and the mobile portrait were removed on
+   8.12.2026 at Tomer's request ("תוריד את כל העיגולים"). Buttons and
+   markers that are round because they are controls stayed.
    ============================================================ */
 
 /* ---------- eyebrow / pill -------------------------------- */
@@ -861,17 +864,6 @@
   overflow: hidden;
   isolation: isolate;
 }
-.panel::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset-block-start: -45%;
-  inset-inline-end: -18%;
-  width: 640px;
-  aspect-ratio: 1;
-  background: var(--arc-outline) center / contain no-repeat;
-  opacity: 0.22;
-}
 .panel h2,
 .panel h3 {
   color: #fff;
@@ -1595,18 +1587,6 @@
   border-block-end: 1px solid var(--line);
   overflow: hidden;
 }
-.page-hero::before {
-  content: '';
-  position: absolute;
-  inset-block-start: -85%;
-  inset-inline-start: -22%;
-  width: 760px;
-  aspect-ratio: 1;
-  background: var(--arc-outline) center / contain no-repeat;
-  opacity: 0.16;
-  filter: saturate(0.4);
-  pointer-events: none;
-}
 .page-hero__inner > * + * {
   margin-block-start: 1.15rem;
 }
@@ -1809,18 +1789,6 @@
   overflow: hidden;
   text-align: center;
   isolation: isolate;
-}
-.cta::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset-block-end: -55%;
-  inset-inline-start: 50%;
-  translate: -50% 0;
-  width: min(820px, 130%);
-  aspect-ratio: 1;
-  background: var(--arc-outline) center / contain no-repeat;
-  opacity: 0.25;
 }
 .cta h2 {
   color: #fff;
@@ -2141,17 +2109,6 @@
     border-radius: var(--r-xl) var(--r-xl) 40% 40% / var(--r-xl) var(--r-xl) 12% 12%;
     padding-block-start: 1.1rem;
     position: relative;
-  }
-  .hero__figure::after {
-    content: '';
-    position: absolute;
-    inset-block-start: -18%;
-    inset-inline-start: -22%;
-    width: 78%;
-    aspect-ratio: 1;
-    border: 2px solid rgb(255 255 255 / 0.35);
-    border-radius: 50%;
-    pointer-events: none;
   }
   .hero__portrait {
     width: min(300px, 76%);
