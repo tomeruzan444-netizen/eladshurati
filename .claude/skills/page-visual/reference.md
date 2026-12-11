@@ -84,6 +84,16 @@ through a blockInsert. Do not reuse one.
 | `/ייעוץ-עסקי-לפסיכולוגים/` | a week grid under a ceiling | capacity is capped, and where the hours go |
 | `/ייעוץ-עסקי-לרואי-חשבון/` | two diverging series | the fee stays flat while the work grows |
 | `/ייעוץ-עסקי-למטפלים/` | nested layers with a gate left open | what the outer layer fails to hold, the inner one absorbs |
+| `/שיווק-באמצעות-וידאו/` | a fit matrix: categories against categories, yes/no cells | one video type fits every place a video can live |
+
+**This table is behind.** The authored pages added after it also took: a
+stock-and-flow (lawyers' business plan), stacked bars summing to a week
+(doctors' business plan), a sankey split (Tel Aviv), floating interval bars
+(plumbers), a bipartite mirror (graphic designers), a map-like layout
+(electricians), two time tracks (barbers), a decision tree (zimmers), and the
+figures on the optics, dietitians, physiotherapists, photographers and tax
+advisers pages. Before picking a shape, list them all:
+`grep -h '<title id=' content/authored/*.mjs`.
 
 Shapes not yet used, as a starting point rather than a menu: a stacked bar that
 sums to a whole, a matrix of two states against two actors, a nested containment

@@ -1713,6 +1713,36 @@ export const blockInserts = [
       },
     ],
   },
+  /* Inbound links to /שיווק-באמצעות-וידאו/ (rule 9א), 11.12.2026. Both land
+   * where the host page already talks about video: Elad's YouTube how-to
+   * series on the leads page, and reels in the Instagram content list. The
+   * Instagram paragraph stays clear of the captured "jump on the trend" line:
+   * it adds a format, it does not argue with the page. */
+  {
+    id: 'leads-video-marketing-link',
+    page: '/לידים-לעסק/',
+    after: /^2\. תוכן שפותר בעיות אמיתיות/,
+    why: 'קישור נכנס לעמוד שיווק באמצעות וידאו, מהמקום שבו אלעד מספר על סדרת הסרטונים שלו ביוטיוב',
+    blocks: [
+      {
+        type: 'richtext',
+        html: '<p>אותו עיקרון עובד גם בסרטונים קצרים: כל שאלה שלקוח שואל אתכם בטלפון היא סרטון שעונה עליה. איך מוצאים את השאלות, מצלמים כמה תשובות בבוקר אחד ומחליטים איפה כל סרטון יעלה, כתבתי בעמוד על <a href="/שיווק-באמצעות-וידאו/">שיווק באמצעות וידאו לעסק</a>.</p>',
+      },
+    ],
+  },
+  {
+    id: 'instagram-video-marketing-link',
+    page: '/שיווק-באינסטגרם/',
+    before: true,
+    after: /^האשטאגים - לא מה שחשבתם/,
+    why: 'קישור נכנס לעמוד שיווק באמצעות וידאו, מיד אחרי רשימת סוגי התוכן שבה מופיעים הריילס',
+    blocks: [
+      {
+        type: 'richtext',
+        html: '<p>ריל לא חייב להיות הפקה. סרטון קצר שבו אתם עונים על שאלה של לקוח עובד כריל, ואפשר להשתמש בו גם באתר ובתשובה בוואטסאפ. פירטתי את זה בעמוד על <a href="/שיווק-באמצעות-וידאו/">שיווק באמצעות וידאו</a>.</p>',
+      },
+    ],
+  },
 ]
 
 /* ------------------------------------------------------ alt text */
