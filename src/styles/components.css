@@ -1014,6 +1014,22 @@
 .prose figure {
   margin: 2rem 0;
 }
+/* A photo of Elad, placed by scripts/lib/portraits.mjs. Landscape shots take
+   the column; a portrait-orientation one is held by its height so it does not
+   fill a phone screen on its own. Also used on the client pages. 12.12.2026. */
+.elad-photo {
+  margin: 2rem 0;
+}
+.elad-photo img {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 560px;
+  block-size: auto;
+  margin-inline: auto;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+}
 .prose figcaption {
   margin-block-start: 0.65rem;
   font-size: var(--step--1);

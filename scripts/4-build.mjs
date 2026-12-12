@@ -474,6 +474,10 @@ const main = async () => {
   const { loadAuthored } = await import('./lib/authored.mjs')
   const authored = await loadAuthored(pages)
   pages.push(...authored)
+  // A photo of Elad on the pages that had none - after authored pages join,
+  // because the same list covers both. See lib/portraits.mjs. 12.12.2026.
+  const { applyPortraits } = await import('./lib/portraits.mjs')
+  const portraitsPlaced = applyPortraits(pages)
   const nav = await read('nav.json')
   const manifestList = await read('media-manifest.json')
   const altMap = existsSync(path.join(ROOT, 'content', 'media-alt.json')) ? await read('media-alt.json') : {}
@@ -541,7 +545,9 @@ const main = async () => {
         .slice(0, limit)
         .map((p) => {
           const h1 = p.blocks.find((x) => x.type === 'heading' && x.level === 1)
-          const img = p.blocks.find((x) => x.type === 'image' && x.src && !x.src.includes('gstatic'))
+          // The portrait added by lib/portraits.mjs is not the post's own picture
+          // and must not become every card's thumbnail.
+          const img = p.blocks.find((x) => x.type === 'image' && x.src && !x.src.includes('gstatic') && x.variant !== 'portrait')
           const lead = stripTags(p.blocks.find((x) => x.type === 'richtext')?.html || '').slice(0, 130)
           const d = p.lastmod ? new Date(p.lastmod).toLocaleDateString('he-IL', { year: 'numeric', month: 'long' }) : ''
           return `<article class="post-card reveal">
@@ -889,6 +895,7 @@ const main = async () => {
     `       corrections: ${fixedText} text, ${fixReport.seo} metadata, ${fixReport.faq} faq, ${fixReport.faqAdds} faq+, ${fixReport.faqBlocks} faq blocks, ${fixReport.lastmod} lastmod, ${fixReport.joins} list, ${fixReport.blocks} blocks, ${fixReport.alts} alt, ${fixReport.inserts} inserted, ${fixReport.author} author, ${fixReport.sameAs} sameAs`
   )
   console.log(`built ${written} pages -> site/ (${authored.length} authored)`)
+  console.log(`       ${portraitsPlaced} pages given a photo of Elad`)
   console.log(`       ${copied} assets copied (${(bytes / 1048576).toFixed(1)} MB), sitemap.xml, robots.txt, url-map.csv`)
   console.log(`       ${cssUrl}  ${jsUrl}`)
   for (const t of railTruncated) console.log(`       rail truncated: ${t}`)

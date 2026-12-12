@@ -141,6 +141,384 @@
    "bytes": 27091
   }
  },
+ "/assets/images/elad/elad-shurati-explains.jpg": {
+  "width": 1604,
+  "height": 2000,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/10a041b8-400.webp",
+    "bytes": 15546
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/10a041b8-700.webp",
+    "bytes": 38588
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/10a041b8-1000.webp",
+    "bytes": 71812
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/10a041b8-1400.webp",
+    "bytes": 128076
+   },
+   {
+    "w": 1604,
+    "url": "/assets/derived/10a041b8-1604.webp",
+    "bytes": 166110
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/10a041b8-400.avif",
+    "bytes": 12028
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/10a041b8-700.avif",
+    "bytes": 29556
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/10a041b8-1000.avif",
+    "bytes": 55330
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/10a041b8-1400.avif",
+    "bytes": 99474
+   },
+   {
+    "w": 1604,
+    "url": "/assets/derived/10a041b8-1604.avif",
+    "bytes": 129410
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/10a041b8-1400.jpg",
+   "bytes": 250824
+  }
+ },
+ "/assets/images/elad/elad-shurati-hands.jpg": {
+  "width": 2000,
+  "height": 1333,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/7c51ad40-400.webp",
+    "bytes": 8204
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/7c51ad40-700.webp",
+    "bytes": 18056
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/7c51ad40-1000.webp",
+    "bytes": 30852
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/7c51ad40-1400.webp",
+    "bytes": 55440
+   },
+   {
+    "w": 2000,
+    "url": "/assets/derived/7c51ad40-2000.webp",
+    "bytes": 111216
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/7c51ad40-400.avif",
+    "bytes": 6439
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/7c51ad40-700.avif",
+    "bytes": 14364
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/7c51ad40-1000.avif",
+    "bytes": 24880
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/7c51ad40-1400.avif",
+    "bytes": 44767
+   },
+   {
+    "w": 2000,
+    "url": "/assets/derived/7c51ad40-2000.avif",
+    "bytes": 91721
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/7c51ad40-1400.jpg",
+   "bytes": 114762
+  }
+ },
+ "/assets/images/elad/elad-shurati-lounge.jpg": {
+  "width": 2000,
+  "height": 1334,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/46407d71-400.webp",
+    "bytes": 11352
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/46407d71-700.webp",
+    "bytes": 23132
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/46407d71-1000.webp",
+    "bytes": 38028
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/46407d71-1400.webp",
+    "bytes": 61818
+   },
+   {
+    "w": 2000,
+    "url": "/assets/derived/46407d71-2000.webp",
+    "bytes": 111026
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/46407d71-400.avif",
+    "bytes": 8194
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/46407d71-700.avif",
+    "bytes": 17392
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/46407d71-1000.avif",
+    "bytes": 29082
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/46407d71-1400.avif",
+    "bytes": 48688
+   },
+   {
+    "w": 2000,
+    "url": "/assets/derived/46407d71-2000.avif",
+    "bytes": 89043
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/46407d71-1400.jpg",
+   "bytes": 136532
+  }
+ },
+ "/assets/images/elad/elad-shurati-marble.jpg": {
+  "width": 1481,
+  "height": 2000,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/42f1ae7d-400.webp",
+    "bytes": 15068
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/42f1ae7d-700.webp",
+    "bytes": 41900
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/42f1ae7d-1000.webp",
+    "bytes": 78780
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/42f1ae7d-1400.webp",
+    "bytes": 142082
+   },
+   {
+    "w": 1481,
+    "url": "/assets/derived/42f1ae7d-1481.webp",
+    "bytes": 163306
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/42f1ae7d-400.avif",
+    "bytes": 12774
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/42f1ae7d-700.avif",
+    "bytes": 35018
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/42f1ae7d-1000.avif",
+    "bytes": 68635
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/42f1ae7d-1400.avif",
+    "bytes": 130883
+   },
+   {
+    "w": 1481,
+    "url": "/assets/derived/42f1ae7d-1481.avif",
+    "bytes": 150638
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/42f1ae7d-1400.jpg",
+   "bytes": 319313
+  }
+ },
+ "/assets/images/elad/elad-shurati-table.jpg": {
+  "width": 2000,
+  "height": 1384,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/dd1907df-400.webp",
+    "bytes": 8638
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/dd1907df-700.webp",
+    "bytes": 17742
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/dd1907df-1000.webp",
+    "bytes": 29448
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/dd1907df-1400.webp",
+    "bytes": 48276
+   },
+   {
+    "w": 2000,
+    "url": "/assets/derived/dd1907df-2000.webp",
+    "bytes": 88494
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/dd1907df-400.avif",
+    "bytes": 6675
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/dd1907df-700.avif",
+    "bytes": 14075
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/dd1907df-1000.avif",
+    "bytes": 23781
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/dd1907df-1400.avif",
+    "bytes": 40015
+   },
+   {
+    "w": 2000,
+    "url": "/assets/derived/dd1907df-2000.avif",
+    "bytes": 75617
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/dd1907df-1400.jpg",
+   "bytes": 110424
+  }
+ },
+ "/assets/images/elad/elad-shurati-towers.jpg": {
+  "width": 2000,
+  "height": 1333,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/4cfd2bec-400.webp",
+    "bytes": 8022
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/4cfd2bec-700.webp",
+    "bytes": 15900
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/4cfd2bec-1000.webp",
+    "bytes": 25040
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/4cfd2bec-1400.webp",
+    "bytes": 39402
+   },
+   {
+    "w": 2000,
+    "url": "/assets/derived/4cfd2bec-2000.webp",
+    "bytes": 67048
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/4cfd2bec-400.avif",
+    "bytes": 5984
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/4cfd2bec-700.avif",
+    "bytes": 12375
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/4cfd2bec-1000.avif",
+    "bytes": 19710
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/4cfd2bec-1400.avif",
+    "bytes": 32141
+   },
+   {
+    "w": 2000,
+    "url": "/assets/derived/4cfd2bec-2000.avif",
+    "bytes": 57380
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/4cfd2bec-1400.jpg",
+   "bytes": 105949
+  }
+ },
  "/assets/images/testimonials/3X0VGpzO_34.jpg": {
   "width": 1080,
   "height": 1908,

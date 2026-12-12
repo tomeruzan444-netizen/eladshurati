@@ -333,6 +333,9 @@ export function renderBlock(b, ctx) {
         width: b.width,
         height: b.height,
       })
+      // A photo of Elad placed by lib/portraits.mjs: its own frame, so a
+      // portrait-orientation shot does not fill the column top to bottom.
+      if (b.variant === 'portrait') return `<figure class="elad-photo">${img}</figure>`
       return b.caption ? `<figure>${img}<figcaption>${esc(b.caption)}</figcaption></figure>` : img
     }
     case 'figure':

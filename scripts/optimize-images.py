@@ -62,6 +62,14 @@ def collect():
                   "/assets/brand/wordmark-white.png"):
         wanted.add(extra)
 
+    # Photos of Elad placed on pages by scripts/lib/portraits.mjs - they are
+    # inserted at build time, so pages.json never mentions them. 12.12.2026.
+    elad = os.path.join(ROOT, "assets", "images", "elad")
+    if os.path.isdir(elad):
+        for name in sorted(os.listdir(elad)):
+            if name.lower().endswith((".jpg", ".jpeg", ".png")):
+                wanted.add("/assets/images/elad/" + name)
+
     # Portfolio screenshots — they live outside pages.json, so pick them up here.
     proj = os.path.join(ROOT, "content", "projects.json")
     if os.path.exists(proj):

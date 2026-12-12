@@ -17,6 +17,7 @@
  * client, `story` on each entry in content/projects.json is where it goes.
  */
 import { site, esc, icons, arrowChip, byline } from './render.mjs'
+import { photos, clientPortraits } from './portraits.mjs'
 
 export const clientPath = (p) => `/לקוחות/${p.slug}/`
 
@@ -95,6 +96,9 @@ export function clientPage(p, ctx) {
     ? `${p.name} הוא לקוח שלי. ${p.summary} עבור העסק הזה נבנה ${p.work}. בעמוד הזה אפשר לראות את הפרויקט, להיכנס לאתר החי, ולהבין איך אני עובד עם עסקים בתחום ה${p.tag}.`
     : `${p.name} הוא לקוח שלי. ${p.summary} בעמוד הזה אפשר לראות את הפרויקט ולהבין איך אני עובד עם עסקים בתחום ה${p.tag}.`
 
+  // A photo of Elad beside "how I work" - see lib/portraits.mjs. 12.12.2026.
+  const portrait = photos[clientPortraits[p.slug] || clientPortraits.default]
+
   const visit = p.url
     ? `<a class="btn btn--ghost" href="${esc(p.url)}" target="_blank" rel="noopener">לאתר של ${esc(p.name)}${icons.arrow}</a>`
     : ''
@@ -130,6 +134,12 @@ export function clientPage(p, ctx) {
             <p>${esc(p.summary)}</p>
 
             ${p.work ? `<h2>מה נבנה</h2>\n            <p>${esc(p.work)}.</p>` : ''}
+
+            <figure class="elad-photo">${ctx.responsiveImage(portrait.src, {
+              alt: portrait.alt,
+              sizes: '(max-width: 900px) 90vw, 560px',
+              derivatives: ctx.derivatives,
+            })}</figure>
 
             <h2>איך אני עובד עם עסקים בתחום הזה</h2>
             <p>לכל תחום יש את הכללים שלו - מה שמביא פניות למשרד עורכי דין לא בהכרח עובד למרפאה או למותג קוסמטיקה. כתבתי בהרחבה על <a href="${esc(p.sector.href)}">${esc(p.sector.label)}</a>, ושם אפשר לראות איך התהליך נראה מהצד שלי.</p>
