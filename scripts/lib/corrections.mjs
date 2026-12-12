@@ -1743,6 +1743,24 @@ export const blockInserts = [
       },
     ],
   },
+  /* /ייעוץ-עסקי-לחנויות-בגדים/ - inbound link to the jewellery page (rule 9א),
+   * 12.12.2026. Sits at the end of the processes-and-numbers section, whose
+   * subject is the data a shop has and does not use. Written without direct
+   * address, because this page says אתה and the new sentence should not
+   * pick a side. */
+  {
+    id: 'clothing-jewellery-link',
+    page: '/ייעוץ-עסקי-לחנויות-בגדים/',
+    before: true,
+    after: /^אותנטיות, שקיפות וליווי אמיתי/,
+    why: 'קישור נכנס לעמוד ייעוץ עסקי לחנויות תכשיטים, בסוף הסקשן על הנתונים שהחנות מחזיקה',
+    blocks: [
+      {
+        type: 'richtext',
+        html: '<p>הנתון שהכי קל לפספס בחנות הוא מי נכנס ולא קנה. בחנות בגדים זה מי שמדד ויצא. בחנות תכשיטים זה מי שבא לתיקון, ושם הביקור הזה קובע לאן הלקוח ילך בקנייה הבאה. על המקרה הזה כתבתי בעמוד על <a href="/ייעוץ-עסקי-לחנויות-תכשיטים/">ייעוץ עסקי לחנויות תכשיטים</a>.</p>',
+      },
+    ],
+  },
 ]
 
 /* ------------------------------------------------------ alt text */

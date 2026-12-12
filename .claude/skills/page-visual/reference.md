@@ -85,6 +85,7 @@ through a blockInsert. Do not reuse one.
 | `/ייעוץ-עסקי-לרואי-חשבון/` | two diverging series | the fee stays flat while the work grows |
 | `/ייעוץ-עסקי-למטפלים/` | nested layers with a gate left open | what the outer layer fails to hold, the inner one absorbs |
 | `/שיווק-באמצעות-וידאו/` | a fit matrix: categories against categories, yes/no cells | one video type fits every place a video can live |
+| `/ייעוץ-עסקי-לחנויות-תכשיטים/` | an event strip: one customer over years, two weights of mark | purchases are few; the service visits between them decide the next one |
 
 **This table is behind.** The authored pages added after it also took: a
 stock-and-flow (lawyers' business plan), stacked bars summing to a week
