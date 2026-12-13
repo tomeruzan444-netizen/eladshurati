@@ -17,6 +17,7 @@ import faqBlocksA from './faq-blocks/a.mjs'
 import faqBlocksB from './faq-blocks/b.mjs'
 import faqBlocksC from './faq-blocks/c.mjs'
 import faqBlocksD from './faq-blocks/d.mjs'
+import { photos } from './portraits.mjs'
 
 const HEB = '֐-׿'
 
@@ -452,6 +453,24 @@ export const textRules = [
     why: 'H1 שהוא שאלה רטורית עם מקף רווחים, שני סימני AI שנאסרו ב-14.11',
   },
 
+  /* /שיווק-ממומן/, 13.12.2026, together with the expansion of that page. Two
+   * slips in the captured copy, each checked to occur once on the whole site. */
+  {
+    id: 'ppc-youtube',
+    find: /יוטיב ורוקו/g,
+    replace: 'יוטיוב ורוקו',
+    expect: 1,
+    why: 'שגיאת כתיב: "יוטיב" במקום "יוטיוב"',
+  },
+  {
+    id: 'ppc-bichlali',
+    find: /ובכללי בליווי מלא|בגוגל או בכללי רשתות חברתיות/g,
+    replace: (m) =>
+      m === 'בגוגל או בכללי רשתות חברתיות' ? 'בגוגל או ברשתות חברתיות' : m.replace('בכללי', 'בכלל'),
+    expect: 2,
+    why: '"בכללי" במקום "ובכלל" ובמקום "ב": שתי שגיאות הקלדה באותו עמוד',
+  },
+
 ]
 
 /* ------------------------------------------------------- metadata fixes */
@@ -614,6 +633,13 @@ export const seoFixes = {
   '/סוכני-ai/': {
     title: 'סוכני AI: הכל על סוכני בינה מלאכותית | אלעד שורתי',
     why: 'רווח לפני נקודתיים בכותרת.',
+  },
+  '/שיווק-ממומן/': {
+    description:
+      'שיווק ממומן בגוגל וברשתות החברתיות: איך בוחרים ערוץ, כמה מותר לשלם על ליד, ואיפה הכסף בורח אחרי הקליק. המדריך המעשי של אלעד שורתי.',
+    why:
+      'התיאור הבטיח "השיטות המובילות בשנת 2025" מתחת לכותרת של 2026, ולא תיאר את מה שבעמוד. ' +
+      'הכותרת נשארת: היא זו שמדורגת. 13.12.2026, יחד עם הרחבת העמוד.',
   },
 }
 
@@ -1761,6 +1787,203 @@ export const blockInserts = [
       },
     ],
   },
+
+  /* /שיווק-ממומן/ - expanded on 13.12.2026 at Tomer's request: "תשפר
+   * משמעותית את העמוד של שיווק ממומן עם תוכן איכותי, תרחיב ותעמיק את התוכן".
+   *
+   * What the captured page had: a list of channels, a paragraph on the future,
+   * a glossary of dashboard metrics and a paragraph on Google Ads. All of it
+   * describes the advertising platforms. Nothing in it helps a business owner
+   * decide anything: which channel, how much a lead may cost, why a campaign
+   * that "works" loses money. Those are the four sections added here, in the
+   * order a reader meets the questions. Not a word of the captured copy moves.
+   *
+   * Angles left to neighbours: Facebook campaign mechanics (objectives,
+   * audiences, creative) belong to /שיווק-ממומן-בפייסבוק/, budget for Facebook
+   * to /פרסום-בפייסבוק/, and where leads come from in general to /לידים-לעסק/.
+   *
+   * Deliberately not claimed: no market price per click or per lead, no
+   * conversion benchmark, no response-time statistic and no client result.
+   * The lead-ceiling arithmetic is the reader's own numbers, and the figure's
+   * caption says it shows a ratio, not prices. */
+  {
+    id: 'ppc-search-or-social',
+    page: '/שיווק-ממומן/',
+    before: true,
+    after: /^מה צופן לנו העתיד ואיפה יועץ שיווק ממומן נכנס לתמונה\?$/,
+    why: 'העמוד מונה ערוצים ולא אומר איך בוחרים ביניהם: ביקוש קיים בחיפוש מול ביקוש שנוצר ברשתות',
+    blocks: [
+      { type: 'heading', level: 2, text: 'גוגל או רשתות חברתיות: מי כבר מחפש אתכם' },
+      {
+        type: 'richtext',
+        html: '<p>לפני שבוחרים ערוץ, אני שואל שאלה אחת: האם הלקוח שלכם יודע שהוא צריך אתכם? אם הצינור התפוצץ הבוקר, הוא מקליד "אינסטלטור" בגוגל. אף אחד לא גולל באינסטגרם כדי למצוא אינסטלטור.</p>',
+      },
+      {
+        type: 'richtext',
+        html: '<p>בגוגל אתם פוגשים ביקוש שכבר קיים. האדם חיפש, ואתם עונים לו. התחרות על המקום הראשון גבוהה, אבל מי שלחץ כבר נמצא באמצע החלטה.</p>',
+      },
+      {
+        type: 'richtext',
+        html: '<p>ברשתות החברתיות אתם מייצרים ביקוש. האדם לא חיפש כלום, הוא גלל. המודעה צריכה לעצור אותו ולגרום לו לרצות משהו שלא חשב עליו לפני רגע. זה עובד טוב למוצר שמבינים בשנייה אחת של תמונה: מסעדה, בגד, סדנה. זה עובד פחות לשירות שנזכרים בו רק כשיש בעיה.</p>',
+      },
+      {
+        type: 'richtext',
+        html: '<p>לינקדאין שייך לקטגוריה אחרת. מגיעים בו לפי תפקיד ולפי חברה, ולכן הוא מתאים כשהלקוח הוא מנהל בארגון ולא אדם פרטי.</p>',
+      },
+      {
+        type: 'richtext',
+        html: '<p>לעסק שמתחיל אני ממליץ על ערוץ אחד, ולא על שלושה במקביל. תקציב קטן שמתחלק לשלושה לא מספיק לאף אחד מהם כדי ללמוד משהו. אם בחרתם ברשתות, כתבתי בנפרד איך בונים <a href="/שיווק-ממומן-בפייסבוק/">קמפיין ממומן בפייסבוק</a> שלא נשען על טרגוט ידני.</p>',
+      },
+    ],
+  },
+  {
+    id: 'ppc-lead-ceiling',
+    page: '/שיווק-ממומן/',
+    before: true,
+    after: /^מה נחשב לערוץ הפופולרי ביותר לקידום ממומן\?$/,
+    why: 'רשימת המדדים נעצרת בליד. החסר: כמה מותר לשלם על ליד, לפי הרווח מלקוח ויחס הסגירה של העסק עצמו',
+    blocks: [
+      {
+        type: 'richtext',
+        html: '<p>כל המדדים ברשימה הזו נעצרים בליד. מערכת הפרסום יודעת שמישהו השאיר פרטים. היא לא יודעת אם חזרתם אליו, אם הוא קנה, וכמה הרווחתם ממנו. את החצי השני של התמונה רק אתם יכולים לראות.</p>',
+      },
+      { type: 'heading', level: 2, text: 'כמה מותר לשלם על ליד' },
+      {
+        type: 'richtext',
+        html: '<p>זו השאלה שאני שואל בעל עסק לפני שאני פותח קמפיין אחד. התשובה שאני שומע בדרך כלל היא מחיר שמישהו אמר שמקובל בתחום, או מה ששילמו בפעם הקודמת. המספר הנכון מגיע מהעסק שלכם.</p>',
+      },
+      {
+        type: 'richtext',
+        html: '<p>החשבון קצר. קחו את הרווח הגולמי מלקוח ממוצע: מה שנשאר לכם אחרי עלות המוצר או שעות העבודה, ולא המחיר ששילם. הכפילו אותו ביחס הסגירה שלכם, כלומר בחלק מהפניות שהופכות ללקוחות. התוצאה היא התקרה. ליד שעולה יותר ממנה מפסיד לכם כסף, גם כשהקמפיין נראה מצוין בדוח.</p>',
+      },
+      {
+        type: 'richtext',
+        html: '<p>מכאן נובע משהו שבעלי עסקים מופתעים לשמוע. אם תסגרו שתיים מכל עשר פניות במקום אחת, עלות הלקוח שלכם יורדת בחצי, בלי לגעת במודעה. להוריד את מחיר הקליק בחצי קשה הרבה יותר.</p>',
+      },
+      {
+        type: 'figure',
+        caption:
+          'כל לבנה היא ליד אחד, ובשלוש העמודות הוא עולה אותו דבר. משתנה רק כמה פניות צריך כדי לסגור לקוח אחד. הקו המקווקו הוא הרווח מלקוח, והלבנים הכתומות שמעליו הן הפסד. האיור מראה יחס, לא מחירים.',
+        html: `<svg class="diagram__svg" viewBox="0 0 680 570" role="img" aria-labelledby="ppc-lead-title ppc-lead-desc">
+  <title id="ppc-lead-title">אותו מחיר לליד, שלוש עלויות שונות ללקוח</title>
+  <desc id="ppc-lead-desc">שלוש עמודות של לבנים זהות, כל לבנה היא ליד אחד באותו מחיר. בעמודה הימנית העסק סוגר לקוח אחד מכל שתי פניות, ולכן לקוח עולה שתי לבנים. בעמודה האמצעית לקוח אחד מכל ארבע, ארבע לבנים. בעמודה השמאלית לקוח אחד מכל שמונה, שמונה לבנים. קו כתום חוצה את שלוש העמודות בגובה חמש לבנים ומסמן את הרווח מלקוח אחד. שתי העמודות הראשונות נשארות מתחתיו. בעמודה השלישית שלוש לבנים עוברות את הקו, והן מסומנות כהפסד.</desc>
+
+  <text class="diagram__eyebrow" x="650" y="48" text-anchor="start">אותו מחיר לליד</text>
+  <text class="diagram__head" x="650" y="86" text-anchor="start">כמה לידים עולה לקוח אחד</text>
+  <rect class="diagram__rule" x="584" y="98" width="66" height="5" rx="2.5"/>
+
+  <rect class="diagram__chip" x="475" y="444" width="130" height="36" rx="8"/>
+  <rect class="diagram__chip" x="475" y="402" width="130" height="36" rx="8"/>
+
+  <rect class="diagram__chip" x="275" y="444" width="130" height="36" rx="8"/>
+  <rect class="diagram__chip" x="275" y="402" width="130" height="36" rx="8"/>
+  <rect class="diagram__chip" x="275" y="360" width="130" height="36" rx="8"/>
+  <rect class="diagram__chip" x="275" y="318" width="130" height="36" rx="8"/>
+
+  <rect class="diagram__chip" x="75" y="444" width="130" height="36" rx="8"/>
+  <rect class="diagram__chip" x="75" y="402" width="130" height="36" rx="8"/>
+  <rect class="diagram__chip" x="75" y="360" width="130" height="36" rx="8"/>
+  <rect class="diagram__chip" x="75" y="318" width="130" height="36" rx="8"/>
+  <rect class="diagram__chip" x="75" y="276" width="130" height="36" rx="8"/>
+  <rect class="diagram__badge" x="75" y="234" width="130" height="36" rx="8"/>
+  <rect class="diagram__badge" x="75" y="192" width="130" height="36" rx="8"/>
+  <rect class="diagram__badge" x="75" y="150" width="130" height="36" rx="8"/>
+
+  <line class="diagram__line diagram__line--rising" x1="40" y1="273" x2="640" y2="273" stroke-dasharray="10 8"/>
+  <text class="diagram__note" x="636" y="258" text-anchor="start">הרווח מלקוח אחד</text>
+  <text class="diagram__note" x="340" y="214" text-anchor="middle">מה שמעל הקו</text>
+  <text class="diagram__note" x="340" y="242" text-anchor="middle">הוא הפסד על כל לקוח</text>
+
+  <line class="diagram__axis" x1="40" y1="486" x2="640" y2="486"/>
+
+  <text class="diagram__note" x="540" y="518" text-anchor="middle">סוגרים 1 מכל 2</text>
+  <text class="diagram__note" x="540" y="548" text-anchor="middle">לקוח עולה 2 לידים</text>
+  <text class="diagram__note" x="340" y="518" text-anchor="middle">סוגרים 1 מכל 4</text>
+  <text class="diagram__note" x="340" y="548" text-anchor="middle">לקוח עולה 4 לידים</text>
+  <text class="diagram__note" x="140" y="518" text-anchor="middle">סוגרים 1 מכל 8</text>
+  <text class="diagram__note" x="140" y="548" text-anchor="middle">לקוח עולה 8 לידים</text>
+</svg>`,
+      },
+    ],
+  },
+  {
+    id: 'ppc-after-the-click',
+    page: '/שיווק-ממומן/',
+    before: true,
+    after: /^לסיכום$/,
+    why: 'למה קמפיין שמביא פניות לא מחזיר את עצמו: הדליפות שאחרי הקליק, ותקציב ראשון שנבנה כניסוי',
+    blocks: [
+      { type: 'heading', level: 2, text: 'איפה הכסף בורח אחרי הקליק' },
+      {
+        type: 'richtext',
+        html: '<p>כשאני בודק קמפיין שלא מחזיר את עצמו, אני כמעט אף פעם לא מתחיל במודעות. אני מתחיל בטלפון של העסק ובעמוד שהמודעה שולחת אליו. שם, לעיתים קרובות, נמצאת הבעיה:</p>',
+      },
+      {
+        type: 'list',
+        ordered: false,
+        items: [
+          'המודעה מבטיחה דבר אחד, והקליק נוחת בעמוד הבית. הגולש צריך לחפש מחדש את מה שהבטחתם לו, ורובם לא יטרחו.',
+          'פנייה נכנסת בצהריים, ומישהו חוזר אליה למחרת. עד אז הלקוח כבר דיבר עם מי שענה לו קודם.',
+          'מי שעונה לטלפון לא יודע שרץ קמפיין, ולא מבין על איזו הצעה הלקוח מדבר.',
+          'אף אחד לא רושם מאיפה הגיע כל לקוח. אחרי שלושה חודשים אין שום דרך לדעת אם הכסף עבד.',
+        ],
+      },
+      {
+        type: 'richtext',
+        html: '<p>אלה בעיות של העסק ולא של הפרסום, ולכן מנהל קמפיינים לא תמיד רואה אותן. בגלל זה אני מסתכל על שיווק ממומן יחד עם המכירות והשירות, כחלק מאותה שרשרת. עמוד שמדבר בדיוק על מה שהמודעה הבטיחה הוא חלק מ<a href="/בניית-אתרים/">בניית אתר שנועד למכור</a>, וזה המקום הראשון שאני מתקן.</p>',
+      },
+      { type: 'heading', level: 2, text: 'תקציב ראשון: איך בודקים בלי לשרוף כסף' },
+      {
+        type: 'richtext',
+        html: '<p>קמפיין ראשון הוא ניסוי. המטרה שלו היא ללמוד, ולכן מחליטים מראש מה ייחשב הצלחה ומתי עוצרים:</p>',
+      },
+      {
+        type: 'list',
+        ordered: true,
+        items: [
+          'בחרו שירות אחד או מוצר אחד, את זה שהרווח עליו הכי ברור לכם.',
+          'קבעו את התקרה לליד לפי החשבון שלמעלה, לפני שמוציאים שקל.',
+          'שפטו לפי מספר פניות ולא לפי ימים. שבוע עם שלוש פניות לא מלמד כלום.',
+          'רשמו כל פנייה: מאיפה הגיעה, מי חזר אליה ומה יצא ממנה. מחברת מספיקה.',
+          'החליטו מראש מה עושים אם התקרה נשברת: משנים את העמוד, משנים את המודעה, או עוצרים.',
+        ],
+      },
+      {
+        type: 'richtext',
+        html: '<p>ואגיד גם משהו שלא משרת אותי: קמפיין חיפוש קטן בגוגל לעסק מקומי אפשר להקים לבד, בלי סוכנות ובלי יועץ. מה שקשה לראות לבד הוא את כל השרשרת, מהמודעה דרך הטלפון ועד הכסף שנכנס. שם עוזרת היכרות עם <a href="/לידים-לעסק/">הדרך שבה ליד הופך ללקוח</a>, ושם נחסכות הטעויות היקרות.</p>',
+      },
+      {
+        type: 'richtext',
+        html: '<p>אם הקמפיין שלכם מביא פניות והחשבון בבנק לא זז, אל תתחילו ממחיר הקליק. תתחילו ממה שקורה אחרי שהטלפון מצלצל.</p>',
+      },
+    ],
+  },
+]
+
+/* ------------------------------------------------- image replacements */
+
+/**
+ * A captured image replaced by another one, on one named page.
+ *
+ * Added on 13.12.2026 for /שיווק-ממומן/, where Tomer asked for the photo of
+ * Elad to be replaced with one of the new shoot. The captured src is named in
+ * full and must be found on that page exactly `expect` times, so a re-crawl
+ * that moves or drops the image stops the build instead of leaving the old
+ * photo in place or the new one nowhere.
+ *
+ * The replacement takes the portrait frame (`variant: 'portrait'`) that
+ * lib/portraits.mjs gives every other photo of Elad, so it looks the same
+ * as on the pages around it.
+ */
+export const imageSwaps = [
+  {
+    id: 'ppc-new-photo',
+    page: '/שיווק-ממומן/',
+    from: 'https://elad-digital.co.il/wp-content/uploads/2025/08/אלעד-שורתי-min-1-1024x683.webp',
+    to: { src: photos.hands.src, alt: photos.hands.alt, variant: 'portrait' },
+    expect: 1,
+    why: 'תומר ביקש תמונה חדשה של אלעד בעמוד. הצילום של ידיים שלובות ליד שולחן ישיבות מתאים לעמוד שעוסק בחשבון ובהחלטות, ולא היה בשימוש בעמודי השיווק הסמוכים',
+  },
 ]
 
 /* ------------------------------------------------------ alt text */
@@ -1818,6 +2041,25 @@ export const faqDrops = [
  * השאלות נספרות באורך העמוד ומופיעות בסכמה, בדיוק כמו השאלות שנלכדו.
  */
 export const faqAdds = [
+  {
+    id: 'ppc-faq-three-more',
+    page: '/שיווק-ממומן/',
+    why: 'שלוש שאלות שבעל עסק שואל לפני שהוא מפעיל קמפיין, ושהעמוד לא ענה עליהן: מתי שופטים, מי מנהל, ולמי זה לא מתאים',
+    items: [
+      {
+        q: 'אחרי כמה זמן אפשר לדעת אם קמפיין ממומן עובד?',
+        a: '<p>יש שתי שאלות, והתשובה לכל אחת מגיעה בזמן אחר. האם המודעות מגיעות לאנשים הנכונים רואים מהר, לפי מילות החיפוש שהביאו קליקים ולפי מי שפנה. האם הקמפיין מרוויח רואים רק אחרי שהפניות הפכו ללקוחות, ובעסק עם מחזור מכירה ארוך זה לוקח זמן. בינתיים, שינוי כל יומיים מוחק את מה שהקמפיין הספיק ללמוד.</p>',
+      },
+      {
+        q: 'לנהל קמפיין ממומן לבד או דרך מנהל קמפיינים?',
+        a: '<p>השאלה היא כמה שעות יש לכם. ניהול לבד דורש זמן קבוע בכל שבוע, גם בשבוע עמוס. כשיש כמה ערוצים, הרבה מוצרים או תקציב שגדל, מנהל קמפיינים חוסך יותר משהוא עולה. אם אתם שוכרים מישהו, בקשו שהחשבון יהיה רשום על שמכם, כדי שההיסטוריה תישאר אצלכם אם תחליפו אותו.</p>',
+      },
+      {
+        q: 'האם שיווק ממומן מתאים לכל עסק?',
+        a: '<p>לא. הוא מתאים לעסק שיודע כמה הוא מרוויח מלקוח, ושיש בו מי שיחזור לפניות מהר. עסק שמרוויח מעט מאוד על כל לקוח יתקשה לשלם על לידים, ועדיף שיתחיל מהפניות ומתוכן. ומוצר שאנשים לא רוצים, פרסום רק יביא אליו יותר אנשים שלא יקנו.</p>',
+      },
+    ],
+  },
   {
     id: 'lawyers-faq-three-more',
     page: '/ייעוץ-עסקי-לעורכי-דין/',
@@ -1906,6 +2148,10 @@ export const lastmodFixes = {
   '/ייעוץ-לעסקים-קטנים/': {
     lastmod: '2026-12-05T05:30:00+02:00',
     why: 'פסקה על ייעוץ אסטרטגי מול ייעוץ נקודתי',
+  },
+  '/שיווק-ממומן/': {
+    lastmod: '2026-12-13T12:00:00+02:00',
+    why: 'ארבעה סקשנים חדשים, אינפוגרפיקה, שלוש שאלות, תמונה חדשה ותיאור חדש (התאריך שנלכד היה 2026-04-17)',
   },
 }
 
@@ -2098,6 +2344,24 @@ export function applyCorrections(pages) {
     })
     return { ...p, blocks }
   })
+
+  // One captured image replaced by another on a named page. Runs after the
+  // alt pass, so an alt written for the old image is still counted as used.
+  for (const sw of imageSwaps) {
+    let hits = 0
+    corrected = corrected.map((p) => {
+      if (decodeURIComponent(p.seo.path) !== sw.page) return p
+      const blocks = p.blocks.map((b) => {
+        if (b.type !== 'image' || decodeURIComponent(b.src || '') !== sw.from) return b
+        hits++
+        return { type: 'image', src: sw.to.src, alt: sw.to.alt, variant: sw.to.variant, caption: null }
+      })
+      return { ...p, blocks }
+    })
+    if (hits !== sw.expect) {
+      throw new Error(`Image swap "${sw.id}" on ${sw.page}: expected ${sw.expect}, matched ${hits}`)
+    }
+  }
 
   const faqApplied = []
   corrected = corrected.map((p) => {
