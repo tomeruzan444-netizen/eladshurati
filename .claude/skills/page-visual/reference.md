@@ -87,6 +87,7 @@ through a blockInsert. Do not reuse one.
 | `/שיווק-באמצעות-וידאו/` | a fit matrix: categories against categories, yes/no cells | one video type fits every place a video can live |
 | `/ייעוץ-עסקי-לחנויות-תכשיטים/` | an event strip: one customer over years, two weights of mark | purchases are few; the service visits between them decide the next one |
 | `/שיווק-ממומן/` (migrated, via blockInsert) | a unit stack against a threshold: identical bricks, three columns, one dashed line | the same price per lead becomes a different cost per customer; the close rate decides which side of the profit line you land on |
+| `/קייס-סטאדי-לידים-למשרד-עורכי-דין/` | a frame holding a hub: three parties pointing at one target | the office, SEO and PPC aim at one kind of case; the frame is the person who chose and connected them |
 
 **This table is behind.** The authored pages added after it also took: a
 stock-and-flow (lawyers' business plan), stacked bars summing to a week

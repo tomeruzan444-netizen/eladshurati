@@ -402,7 +402,7 @@ function postPage(page, ctx) {
         </div>
       </article>
       ${ctx.latestPosts('עוד מהבלוג')}
-      ${ctaSection()}
+      ${ctaSection(page.cta)}
     </main>`
 }
 

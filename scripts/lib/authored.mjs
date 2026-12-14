@@ -113,12 +113,36 @@ function seoFor(page, sitewide) {
     {
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'עמוד הבית', item: `${site.origin}/` },
-        { '@type': 'ListItem', position: 2, name: h1, item: url },
-      ],
+      // A post sits under the blog, the way the visible breadcrumb on a post
+      // page shows it - so the two say the same thing.
+      itemListElement: (page.kind === 'post'
+        ? [
+            { name: 'עמוד הבית', item: `${site.origin}/` },
+            { name: 'בלוג עסקי', item: `${site.origin}${encodeURI('/category/בלוג-עסקי-מקצועי/')}` },
+            { name: h1, item: url },
+          ]
+        : [
+            { name: 'עמוד הבית', item: `${site.origin}/` },
+            { name: h1, item: url },
+          ]
+      ).map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
     },
   ]
+  if (page.kind === 'post') {
+    graph.push({
+      '@type': 'BlogPosting',
+      '@id': `${url}#article`,
+      headline: h1,
+      description: page.description,
+      datePublished: page.published,
+      dateModified: page.modified,
+      author: { '@id': `${site.origin}/#person` },
+      publisher: { '@id': `${site.origin}/#person` },
+      mainEntityOfPage: { '@id': `${url}#webpage` },
+      ...(page.image ? { image: page.image } : {}),
+      inLanguage: 'he-IL',
+    })
+  }
   if (faq?.items?.length) {
     graph.push({
       '@type': 'FAQPage',
@@ -198,7 +222,9 @@ export async function loadAuthored(pages) {
 
   return loaded.map(({ file, page }) => ({
     key: page.path.replace(/^\/|\/$/g, ''),
-    type: 'page',
+    // `kind: 'post'` makes a blog post: post template, blog card, post-sitemap.
+    // Added 14.12.2026 for the first case study; everything else is a page.
+    type: page.kind === 'post' ? 'post' : 'page',
     authored: true,
     // Falls back to `published` on purpose. A new page that forgot `modified`
     // used to enter the sitemap with no <lastmod> at all, and nothing in the

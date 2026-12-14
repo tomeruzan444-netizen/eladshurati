@@ -144,6 +144,7 @@ export function clientPage(p, ctx) {
             <h2>איך אני עובד עם עסקים בתחום הזה</h2>
             <p>לכל תחום יש את הכללים שלו - מה שמביא פניות למשרד עורכי דין לא בהכרח עובד למרפאה או למותג קוסמטיקה. כתבתי בהרחבה על <a href="${esc(p.sector.href)}">${esc(p.sector.label)}</a>, ושם אפשר לראות איך התהליך נראה מהצד שלי.</p>
             <p>בפועל, רוב העבודה מתחילה לפני העיצוב: להבין את הלקוח של הלקוח, מה הוא מחפש ואיפה הוא מחפש. רק אחרי שזה ברור, נכנסים ל<a href="${esc(p.also.href)}">${esc(p.also.label)}</a>.</p>
+            ${p.story ? `<p>${esc(p.story.before)}<a href="${esc(p.story.href)}">${esc(p.story.label)}</a>.</p>` : ''}
 
             ${visit ? `<div class="client-detail__actions">${visit}</div>` : ''}
           </div>
