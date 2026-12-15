@@ -89,6 +89,8 @@ export const portraitPages = {
 
   // towers: the city, building, the trades, getting work in
   '/ייעוץ-עסקי-בתל-אביב/': 'towers',
+  '/ייעוץ-עסקי-בראשון-לציון/': 'explains',
+  '/ייעוץ-עסקי-בגבעתיים/': 'lounge',
   '/בניית-אתר-לחברת-נדלן/': 'towers',
   '/ייעוץ-עסקי-לקבלנים/': 'towers',
   '/ייעוץ-עסקי-לקבלן-שיפוצים/': 'towers',

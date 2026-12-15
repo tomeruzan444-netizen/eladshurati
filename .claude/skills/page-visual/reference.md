@@ -88,6 +88,8 @@ through a blockInsert. Do not reuse one.
 | `/ייעוץ-עסקי-לחנויות-תכשיטים/` | an event strip: one customer over years, two weights of mark | purchases are few; the service visits between them decide the next one |
 | `/שיווק-ממומן/` (migrated, via blockInsert) | a unit stack against a threshold: identical bricks, three columns, one dashed line | the same price per lead becomes a different cost per customer; the close rate decides which side of the profit line you land on |
 | `/קייס-סטאדי-לידים-למשרד-עורכי-דין/` | a frame holding a hub: three parties pointing at one target | the office, SEO and PPC aim at one kind of case; the frame is the person who chose and connected them |
+| `/ייעוץ-עסקי-בראשון-לציון/` | a slope chart: two ranked columns joined by lines | the order the owner expects and the order customers report are not the same |
+| `/ייעוץ-עסקי-בגבעתיים/` | a network graph with one node removed | a regular connects the business to neighbours; when he stops coming, that link weakens too |
 
 **This table is behind.** The authored pages added after it also took: a
 stock-and-flow (lawyers' business plan), stacked bars summing to a week
