@@ -343,6 +343,37 @@ export const textRules = [
     why: 'אותה סתירה',
   },
 
+  /* 15.12.2026, Tomer: "תעדכן מ 2025 ל 2026" - the visible mentions of 2025
+   * that read as the present. Left alone on purpose: press headlines on the
+   * home page (titles of real published articles), "Build 2025" on
+   * /סוכני-ai/ (the name of an event that happened), and the real WordPress
+   * date on /info-articles/ - moving a date with nothing behind it is one of
+   * Google's warning signs. */
+  {
+    id: 'leads-year-description',
+    // 4: the meta description, og, twitter, and the Article node's description.
+    find: /איך להביא לידים לעסק ב 2025\?/g,
+    replace: 'איך להביא לידים לעסק ב 2026?',
+    expect: 4,
+    why: 'התיאור אומר 2025 מתחת לכותרת שאומרת 2026',
+  },
+  {
+    id: 'branding-year-heading',
+    // 3: the page H1 block, and its copies in seo.headings and seo.h1. The H1 itself
+    // changes, which on a ranked page is a real decision: Tomer asked for it.
+    find: /מיתוג לעסקים קטנים ב 2025/g,
+    replace: 'מיתוג לעסקים קטנים ב 2026',
+    expect: 3,
+    why: 'ה-H1 מציג את 2025 כהווה',
+  },
+  {
+    id: 'bizplan-year-intro',
+    find: /זמן רב אחרי, ב-2025,/g,
+    replace: 'זמן רב אחרי, ב-2026,',
+    expect: 1,
+    why: 'פסקת הפתיחה מציגה את 2025 כהווה',
+  },
+
   /* --------------------------- audit of 12.9.2026: first person, singular */
   /*
    * /בניית-אתרים/ was written in the company voice - "אנו בונים", "מה מבדיל
