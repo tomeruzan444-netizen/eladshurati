@@ -1447,6 +1447,195 @@
    "bytes": 86349
   }
  },
+ "/assets/images/פרוייקטים ולקוחות/פרוייקט 11 - ריהאם קליניקה טבעית ומערבית.png": {
+  "width": 1505,
+  "height": 728,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/c6727cea-400.webp",
+    "bytes": 8526
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/c6727cea-700.webp",
+    "bytes": 17026
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/c6727cea-1000.webp",
+    "bytes": 26448
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/c6727cea-1400.webp",
+    "bytes": 38774
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/c6727cea-1505.webp",
+    "bytes": 42864
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/c6727cea-400.avif",
+    "bytes": 6613
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/c6727cea-700.avif",
+    "bytes": 13839
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/c6727cea-1000.avif",
+    "bytes": 21068
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/c6727cea-1400.avif",
+    "bytes": 31628
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/c6727cea-1505.avif",
+    "bytes": 33398
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/c6727cea-1400.jpg",
+   "bytes": 85981
+  }
+ },
+ "/assets/images/פרוייקטים ולקוחות/פרוייקט 12 - מפלסים סוכנות לביטוח ופיננסים.png": {
+  "width": 1505,
+  "height": 728,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/a6f5925f-400.webp",
+    "bytes": 7002
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/a6f5925f-700.webp",
+    "bytes": 13734
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/a6f5925f-1000.webp",
+    "bytes": 20634
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/a6f5925f-1400.webp",
+    "bytes": 31400
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/a6f5925f-1505.webp",
+    "bytes": 34552
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/a6f5925f-400.avif",
+    "bytes": 5503
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/a6f5925f-700.avif",
+    "bytes": 10765
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/a6f5925f-1000.avif",
+    "bytes": 16625
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/a6f5925f-1400.avif",
+    "bytes": 25084
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/a6f5925f-1505.avif",
+    "bytes": 24879
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/a6f5925f-1400.jpg",
+   "bytes": 69068
+  }
+ },
+ "/assets/images/פרוייקטים ולקוחות/פרוייקט 13 - אורה ניסים גלריה לאמנות יהודית.png": {
+  "width": 1505,
+  "height": 728,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/6475b50e-400.webp",
+    "bytes": 14808
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/6475b50e-700.webp",
+    "bytes": 29948
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/6475b50e-1000.webp",
+    "bytes": 45564
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/6475b50e-1400.webp",
+    "bytes": 66532
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/6475b50e-1505.webp",
+    "bytes": 71288
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/6475b50e-400.avif",
+    "bytes": 9617
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/6475b50e-700.avif",
+    "bytes": 20959
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/6475b50e-1000.avif",
+    "bytes": 32736
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/6475b50e-1400.avif",
+    "bytes": 50024
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/6475b50e-1505.avif",
+    "bytes": 53568
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/6475b50e-1400.jpg",
+   "bytes": 130091
+  }
+ },
  "https://elad-digital.co.il/wp-content/uploads/2023/07/CTA-contact-us-new.png": {
   "width": 539,
   "height": 539,
