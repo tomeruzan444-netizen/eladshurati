@@ -75,6 +75,20 @@ export const textRules = [
     expect: 1,
     why: 'אותו נתון הופיע פעמיים עם שני מספרים. הסרתי את החזרה הלא ממוקרת ושמרתי את הנתון עם המקור.',
   },
+  {
+    id: 'ai-agents-what-is-heading',
+    /*
+     * 16.12.2026, Search Console: "מה זה סוכן ai" was not on the page in that
+     * form. The H2 already asks it, with one filler word in the middle.
+     * Dropping "בכלל" makes it the exact question and changes nothing else.
+     * Two matches: the heading block and its copy in the page's heading
+     * outline.
+     */
+    find: /אז מה זה בכלל סוכן AI\?/g,
+    replace: 'אז מה זה סוכן AI?',
+    expect: 2,
+    why: 'הביטוי "מה זה סוכן AI" מ-Search Console, בכותרת שכבר שואלת אותו',
+  },
   /* ------------------------------ inbound links to authored pages (9א) */
   {
     id: 'inbound-family-business-from-brokerage',
@@ -749,6 +763,31 @@ export const blockDrops = [
  * re-crawl that rewrites the anchor cannot drop new copy in the wrong place.
  */
 export const blockInserts = [
+  /* /סוכני-ai/ - search phrases from Search Console, 16.12.2026: "בניית סוכן
+   * ai" and "סוכני ai לעסקים" were not on the page. The page explains what an
+   * agent is and what goes wrong, and never says where a business should
+   * start, so that is the section added, right after the challenges it builds
+   * on. Following the guide's rule for AI content, it states the cost and the
+   * limit, not only the promise.
+   *
+   * Deliberately NOT claimed: that Elad builds agents for clients, any client
+   * story, any number, any named tool. Nothing records any of it.
+   * "סוכנים ai" (3 impressions) was not added: it is not grammatical Hebrew,
+   * and the guide forbids planting errors. */
+  {
+    id: 'ai-agents-where-to-start',
+    page: '/סוכני-ai/',
+    after: /^זו לא רק שאלה טכנית/,
+    why: 'הביטויים "בניית סוכן AI" ו"סוכני AI לעסקים", בסקשן שהעמוד לא כיסה: מאיפה עסק מתחיל',
+    blocks: [
+      { type: 'heading', level: 2, text: 'בניית סוכן AI לעסק: מאיפה מתחילים' },
+      {
+        type: 'richtext',
+        html: '<p>אם אתם שוקלים בניית סוכן AI לעסק, תתחילו ממשימה אחת ולא מהכלי. משימה שחוזרת כל יום, ושאפשר לבדוק בקלות אם בוצעה נכון. למשל מענה ראשון לפנייה שנכנסה מהאתר, או תזכורת ללקוח שלא חזר אליכם על הצעת מחיר.</p><p>סוכן שאמור לעשות הכל כבר מהיום הראשון הוא הדרך הכי מהירה לאכזבה.</p><p>סוכני AI לעסקים קטנים חשופים לאותן בעיות שתיארתי למעלה. סוכן שמקבל גישה לתיבת המייל או ליומן יכול לטעות בשמכם, מול לקוח אמיתי. לכן בהתחלה הייתי משאיר כל פעולה שיוצאת ללקוח לאישור של בן אדם, ומשחרר רק אחרי שראיתם שהסוכן עושה את העבודה נכון לאורך זמן.</p><p>ותכניסו לחשבון גם את הזמן שלכם. ההגדרה והבדיקות לוקחות יותר ממה שנראה בהדגמה, והחיסכון מתחיל רק אחריהן.</p>',
+      },
+    ],
+  },
+
   /* /ייעוץ-עסקי-לקוסמטיקאיות/ - six search phrases requested by Tomer
    * (15.9.2026), added as new sections with angles the page does not already
    * cover: marketing from the calendar, the brand side of the market, and
@@ -2286,6 +2325,10 @@ export const faqBlocks = [...faqBlocksA, ...faqBlocksB, ...faqBlocksC, ...faqBlo
  * הוא בדיוק אחד מסימני האזהרה של גוגל לתוכן שנכתב למנוע החיפוש.
  */
 export const lastmodFixes = {
+  '/סוכני-ai/': {
+    lastmod: '2026-12-16T14:00:00+02:00',
+    why: 'סקשן חדש "בניית סוכן AI לעסק: מאיפה מתחילים" ו-H2 מדויק יותר, מביטויי Search Console (התאריך שנלכד היה 2026-01-03)',
+  },
   '/ייעוץ-עסקי-לעורכי-דין/': {
     lastmod: '2026-12-05T05:30:00+02:00',
     why: '18.11: חמישה סקשנים חדשים, שלוש שאלות, H1 ותיאור חדשים (התאריך שנלכד היה 2025-12-09). 5.12: פסקה על ייעוץ אסטרטגי',
