@@ -1258,6 +1258,132 @@
    "bytes": 89570
   }
  },
+ "/assets/images/פרוייקטים ולקוחות/פרוייקט 8 - עורכת דין רגינה דובינסקי.png": {
+  "width": 1505,
+  "height": 728,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/799acb29-400.webp",
+    "bytes": 7196
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/799acb29-700.webp",
+    "bytes": 16382
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/799acb29-1000.webp",
+    "bytes": 27202
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/799acb29-1400.webp",
+    "bytes": 41804
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/799acb29-1505.webp",
+    "bytes": 46520
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/799acb29-400.avif",
+    "bytes": 5557
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/799acb29-700.avif",
+    "bytes": 12538
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/799acb29-1000.avif",
+    "bytes": 20581
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/799acb29-1400.avif",
+    "bytes": 31561
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/799acb29-1505.avif",
+    "bytes": 32520
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/799acb29-1400.jpg",
+   "bytes": 78935
+  }
+ },
+ "/assets/images/פרוייקטים ולקוחות/פרוייקט 9 - מגן קפיטל סוכנות ביטוח.png": {
+  "width": 1505,
+  "height": 720,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/b5a08fc7-400.webp",
+    "bytes": 5704
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/b5a08fc7-700.webp",
+    "bytes": 13066
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/b5a08fc7-1000.webp",
+    "bytes": 20544
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/b5a08fc7-1400.webp",
+    "bytes": 30302
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/b5a08fc7-1505.webp",
+    "bytes": 34236
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/b5a08fc7-400.avif",
+    "bytes": 4359
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/b5a08fc7-700.avif",
+    "bytes": 10100
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/b5a08fc7-1000.avif",
+    "bytes": 15690
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/b5a08fc7-1400.avif",
+    "bytes": 23448
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/b5a08fc7-1505.avif",
+    "bytes": 24521
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/b5a08fc7-1400.jpg",
+   "bytes": 61170
+  }
+ },
  "https://elad-digital.co.il/wp-content/uploads/2023/07/CTA-contact-us-new.png": {
   "width": 539,
   "height": 539,
