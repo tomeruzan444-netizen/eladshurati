@@ -92,8 +92,11 @@ export function clientsIndexPage(projects, ctx) {
 export function clientPage(p, ctx) {
   // The one-line answer the guide asks for right under the H1. Built from what
   // is known, so it stays short when little is known rather than padded.
-  const quick = p.work
-    ? `${p.name} הוא לקוח שלי. ${p.summary} עבור העסק הזה נבנה ${p.work}. בעמוד הזה אפשר לראות את הפרויקט, להיכנס לאתר החי, ולהבין איך אני עובד עם עסקים בתחום ה${p.tag}.`
+  // 17.12.2026: a lead written per client replaces the shared sentence.
+  const quick = p.lead
+    ? p.lead
+    : p.work
+    ?`${p.name} הוא לקוח שלי. ${p.summary} עבור העסק הזה נבנה ${p.work}. בעמוד הזה אפשר לראות את הפרויקט, להיכנס לאתר החי, ולהבין איך אני עובד עם עסקים בתחום ה${p.tag}.`
     : `${p.name} הוא לקוח שלי. ${p.summary} בעמוד הזה אפשר לראות את הפרויקט ולהבין איך אני עובד עם עסקים בתחום ה${p.tag}.`
 
   // A photo of Elad beside "how I work" - see lib/portraits.mjs. 12.12.2026.
@@ -139,7 +142,7 @@ export function clientPage(p, ctx) {
                 : `<h2>מי הלקוח</h2>\n            <p>${esc(p.summary)}</p>`
             }
 
-            ${p.work ? `<h2>מה נבנה</h2>\n            <p>${esc(p.work)}.</p>` : ''}
+            ${p.work && !p.elad ? `<h2>מה נבנה</h2>\n            <p>${esc(p.work)}.</p>` : ''}
 
             <figure class="elad-photo">${ctx.responsiveImage(portrait.src, {
               alt: portrait.alt,
@@ -147,9 +150,27 @@ export function clientPage(p, ctx) {
               derivatives: ctx.derivatives,
             })}</figure>
 
-            <h2>איך אני עובד עם עסקים בתחום הזה</h2>
+            ${
+              // 17.12.2026: how Elad works with this client, written per client.
+              // The services come from Tomer (site design, marketing, closing
+              // deals, Google advertising, business guidance); the text says
+              // which matter for this business and why, never a result. Where
+              // the client's own footer credits another studio with the site
+              // (Magen Capital, Miflasim, Pedalim), design is not claimed.
+              // {sector} and {also} become the page's two content links.
+              p.elad
+                ? `<h2>${esc(p.elad.heading)}</h2>\n            ${p.elad.paras
+                    .map(
+                      (t) =>
+                        `<p>${esc(t)
+                          .replace('{sector}', `<a href="${esc(p.sector.href)}">${esc(p.sector.label)}</a>`)
+                          .replace('{also}', `<a href="${esc(p.also.href)}">${esc(p.also.label)}</a>`)}</p>`
+                    )
+                    .join('\n            ')}`
+                : `<h2>איך אני עובד עם עסקים בתחום הזה</h2>
             <p>לכל תחום יש את הכללים שלו - מה שמביא פניות למשרד עורכי דין לא בהכרח עובד למרפאה או למותג קוסמטיקה. כתבתי בהרחבה על <a href="${esc(p.sector.href)}">${esc(p.sector.label)}</a>, ושם אפשר לראות איך התהליך נראה מהצד שלי.</p>
-            <p>בפועל, רוב העבודה מתחילה לפני העיצוב: להבין את הלקוח של הלקוח, מה הוא מחפש ואיפה הוא מחפש. רק אחרי שזה ברור, נכנסים ל<a href="${esc(p.also.href)}">${esc(p.also.label)}</a>.</p>
+            <p>בפועל, רוב העבודה מתחילה לפני העיצוב: להבין את הלקוח של הלקוח, מה הוא מחפש ואיפה הוא מחפש. רק אחרי שזה ברור, נכנסים ל<a href="${esc(p.also.href)}">${esc(p.also.label)}</a>.</p>`
+            }
             ${p.story ? `<p>${esc(p.story.before)}<a href="${esc(p.story.href)}">${esc(p.story.label)}</a>.</p>` : ''}
 
             ${visit ? `<div class="client-detail__actions">${visit}</div>` : ''}
