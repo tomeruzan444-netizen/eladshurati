@@ -622,7 +622,7 @@ const main = async () => {
         <div class="container">
           <div class="sec-head reveal">
             <span class="eyebrow">תיק עבודות</span>
-            <h2>אצל אלעד הלקוחות תמיד מרוצים</h2>
+            <h2>חלק מהלקוחות של אלעד</h2>
             <a class="sec-head__link" href="/לקוחות/">לכל הלקוחות${arrowChip}</a>
           </div>
           <!-- Three of the portfolio cards are law firms, and until 18.11.2026

@@ -1636,6 +1636,258 @@
    "bytes": 130091
   }
  },
+ "/assets/images/פרוייקטים ולקוחות/פרוייקט 14 - אוטו כאן מגרש רכבים.png": {
+  "width": 1505,
+  "height": 728,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/354c4659-400.webp",
+    "bytes": 8804
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/354c4659-700.webp",
+    "bytes": 20570
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/354c4659-1000.webp",
+    "bytes": 33250
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/354c4659-1400.webp",
+    "bytes": 52340
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/354c4659-1505.webp",
+    "bytes": 58854
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/354c4659-400.avif",
+    "bytes": 6479
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/354c4659-700.avif",
+    "bytes": 14197
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/354c4659-1000.avif",
+    "bytes": 23441
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/354c4659-1400.avif",
+    "bytes": 38725
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/354c4659-1505.avif",
+    "bytes": 41034
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/354c4659-1400.jpg",
+   "bytes": 110969
+  }
+ },
+ "/assets/images/פרוייקטים ולקוחות/פרוייקט 15 - פדלים חנות אופניים.png": {
+  "width": 1505,
+  "height": 728,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/34a543bf-400.webp",
+    "bytes": 11198
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/34a543bf-700.webp",
+    "bytes": 23260
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/34a543bf-1000.webp",
+    "bytes": 35328
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/34a543bf-1400.webp",
+    "bytes": 51250
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/34a543bf-1505.webp",
+    "bytes": 55124
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/34a543bf-400.avif",
+    "bytes": 7336
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/34a543bf-700.avif",
+    "bytes": 16955
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/34a543bf-1000.avif",
+    "bytes": 25299
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/34a543bf-1400.avif",
+    "bytes": 39714
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/34a543bf-1505.avif",
+    "bytes": 42224
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/34a543bf-1400.jpg",
+   "bytes": 106936
+  }
+ },
+ "/assets/images/פרוייקטים ולקוחות/פרוייקט 16 - גגות אביטן.png": {
+  "width": 1505,
+  "height": 728,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/b7a46827-400.webp",
+    "bytes": 13780
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/b7a46827-700.webp",
+    "bytes": 31312
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/b7a46827-1000.webp",
+    "bytes": 52924
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/b7a46827-1400.webp",
+    "bytes": 83328
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/b7a46827-1505.webp",
+    "bytes": 95682
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/b7a46827-400.avif",
+    "bytes": 9074
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/b7a46827-700.avif",
+    "bytes": 20004
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/b7a46827-1000.avif",
+    "bytes": 33779
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/b7a46827-1400.avif",
+    "bytes": 57490
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/b7a46827-1505.avif",
+    "bytes": 65768
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/b7a46827-1400.jpg",
+   "bytes": 148510
+  }
+ },
+ "/assets/images/פרוייקטים ולקוחות/פרוייקט 17 - עוד ידע האקדמיה לפרקטיקה משפטית.png": {
+  "width": 1505,
+  "height": 728,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/2fa7f969-400.webp",
+    "bytes": 7150
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/2fa7f969-700.webp",
+    "bytes": 14418
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/2fa7f969-1000.webp",
+    "bytes": 22706
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/2fa7f969-1400.webp",
+    "bytes": 34424
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/2fa7f969-1505.webp",
+    "bytes": 36776
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/2fa7f969-400.avif",
+    "bytes": 5269
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/2fa7f969-700.avif",
+    "bytes": 11038
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/2fa7f969-1000.avif",
+    "bytes": 16697
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/2fa7f969-1400.avif",
+    "bytes": 27670
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/2fa7f969-1505.avif",
+    "bytes": 24148
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/2fa7f969-1400.jpg",
+   "bytes": 75989
+  }
+ },
  "https://elad-digital.co.il/wp-content/uploads/2023/07/CTA-contact-us-new.png": {
   "width": 539,
   "height": 539,
