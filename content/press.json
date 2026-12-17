@@ -187,5 +187,14 @@
     "url": "https://rotter.net/articles/articles.php?id=2993",
     "published": "2026-12-08",
     "byline": true
+  },
+  {
+    "slug": "sponser",
+    "publisher": "ספונסר",
+    "logo": "/assets/press/sponser.svg",
+    "title": "עובדים יותר, מרוויחים פחות: איפה הכסף של עסקים קטנים באמת נוזל",
+    "url": "https://www.sponser.co.il/Article.aspx?ArticleId=124406",
+    "published": "2026-12-17",
+    "byline": false
   }
 ]
