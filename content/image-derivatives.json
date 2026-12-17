@@ -1888,6 +1888,69 @@
    "bytes": 75989
   }
  },
+ "/assets/images/פרוייקטים ולקוחות/פרוייקט 18 - שקית הפלא של בני.png": {
+  "width": 1505,
+  "height": 728,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/e1326389-400.webp",
+    "bytes": 6826
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/e1326389-700.webp",
+    "bytes": 14168
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/e1326389-1000.webp",
+    "bytes": 23246
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/e1326389-1400.webp",
+    "bytes": 33838
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/e1326389-1505.webp",
+    "bytes": 37228
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/e1326389-400.avif",
+    "bytes": 5120
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/e1326389-700.avif",
+    "bytes": 10396
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/e1326389-1000.avif",
+    "bytes": 16647
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/e1326389-1400.avif",
+    "bytes": 25682
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/e1326389-1505.avif",
+    "bytes": 24560
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/e1326389-1400.jpg",
+   "bytes": 63678
+  }
+ },
  "https://elad-digital.co.il/wp-content/uploads/2023/07/CTA-contact-us-new.png": {
   "width": 539,
   "height": 539,
