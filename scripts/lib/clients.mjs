@@ -130,8 +130,14 @@ export function clientPage(p, ctx) {
           </figure>
 
           <div class="client-detail__body flow">
-            <h2>מי הלקוח</h2>
-            <p>${esc(p.summary)}</p>
+            ${
+              // 17.12.2026: each client gets its own section, written only from
+              // what the client's own website says. Its heading is written per
+              // client too, so no two client pages share a section heading.
+              p.about
+                ? `<h2>${esc(p.about.heading)}</h2>\n            ${p.about.paras.map((t) => `<p>${esc(t)}</p>`).join('\n            ')}`
+                : `<h2>מי הלקוח</h2>\n            <p>${esc(p.summary)}</p>`
+            }
 
             ${p.work ? `<h2>מה נבנה</h2>\n            <p>${esc(p.work)}.</p>` : ''}
 
