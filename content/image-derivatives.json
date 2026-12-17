@@ -393,6 +393,132 @@
    "bytes": 319313
   }
  },
+ "/assets/images/elad/elad-shurati-meeting.jpg": {
+  "width": 1448,
+  "height": 1086,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/de2d9c08-400.webp",
+    "bytes": 11858
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/de2d9c08-700.webp",
+    "bytes": 24358
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/de2d9c08-1000.webp",
+    "bytes": 40004
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/de2d9c08-1400.webp",
+    "bytes": 61620
+   },
+   {
+    "w": 1448,
+    "url": "/assets/derived/de2d9c08-1448.webp",
+    "bytes": 65470
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/de2d9c08-400.avif",
+    "bytes": 9117
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/de2d9c08-700.avif",
+    "bytes": 19769
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/de2d9c08-1000.avif",
+    "bytes": 33039
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/de2d9c08-1400.avif",
+    "bytes": 53131
+   },
+   {
+    "w": 1448,
+    "url": "/assets/derived/de2d9c08-1448.avif",
+    "bytes": 57962
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/de2d9c08-1400.jpg",
+   "bytes": 142944
+  }
+ },
+ "/assets/images/elad/elad-shurati-clinic.jpg": {
+  "width": 1448,
+  "height": 1086,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/dd8253fc-400.webp",
+    "bytes": 15836
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/dd8253fc-700.webp",
+    "bytes": 32276
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/dd8253fc-1000.webp",
+    "bytes": 50926
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/dd8253fc-1400.webp",
+    "bytes": 78108
+   },
+   {
+    "w": 1448,
+    "url": "/assets/derived/dd8253fc-1448.webp",
+    "bytes": 84032
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/dd8253fc-400.avif",
+    "bytes": 10757
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/dd8253fc-700.avif",
+    "bytes": 23405
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/dd8253fc-1000.avif",
+    "bytes": 38488
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/dd8253fc-1400.avif",
+    "bytes": 62507
+   },
+   {
+    "w": 1448,
+    "url": "/assets/derived/dd8253fc-1448.avif",
+    "bytes": 67146
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/dd8253fc-1400.jpg",
+   "bytes": 171663
+  }
+ },
  "/assets/images/elad/elad-shurati-table.jpg": {
   "width": 2000,
   "height": 1384,

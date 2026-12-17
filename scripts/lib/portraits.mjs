@@ -118,7 +118,9 @@ export const portraitPages = {
   '/ייעוץ-עסקי-לפסיכולוגים/': 'lounge',
   '/ייעוץ-עסקי-לדיאטנים/': 'lounge',
   '/ייעוץ-עסקי-לפיזיותרפיסטים/': 'lounge',
-  '/ייעוץ-עסקי-לקוסמטיקאיות/': 'lounge',
+  // '/ייעוץ-עסקי-לקוסמטיקאיות/' left this list on 17.12.2026: it now carries
+  // a photo of Elad taken in a cosmetics clinic, placed by corrections.mjs
+  // ('cosmetics-clinic-photo') under the heading "מלווה עסקי לקוסמטיקאית".
   '/שיווק-לקוסמטיקאיות/': 'lounge',
   '/ייעוץ-עסקי-למספרות/': 'lounge',
   '/ייעוץ-עסקי-לעסק-משפחתי/': 'lounge',

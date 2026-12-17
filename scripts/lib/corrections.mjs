@@ -864,6 +864,30 @@ export const blockInserts = [
     ],
   },
 
+  /* A photo from the same shoot as lib/portraits.mjs, sent by Tomer on
+   * 17.12.2026: Elad at a table in a cosmetics clinic, talking with a woman
+   * across a laptop, treatment bed and skincare shelves behind them. It goes
+   * under "מלווה עסקי לקוסמטיקאית", the heading that names the scene, after
+   * the pricing paragraph and before the next H2.
+   *
+   * Landscape, column width, no caption. The alt describes the frame only:
+   * who the woman is and whose clinic it is were not supplied, so neither is
+   * named and no client is implied. */
+  {
+    id: 'cosmetics-clinic-photo',
+    page: '/ייעוץ-עסקי-לקוסמטיקאיות/',
+    after: /^בלי להסתבך - המחירים שלכן חייבים לשקף את האיכות/,
+    why: 'תמונה של אלעד בפגישה בתוך קליניקה קוסמטית, מתחת לכותרת "מלווה עסקי לקוסמטיקאית"',
+    blocks: [
+      {
+        type: 'image',
+        src: '/assets/images/elad/elad-shurati-clinic.jpg',
+        alt: 'אלעד שורתי יושב ליד שולחן בקליניקה קוסמטית ומדבר עם אישה מול מחשב נייד, וברקע מיטת טיפולים ומדף מוצרי טיפוח',
+        width: 1448,
+        height: 1086,
+      },
+    ],
+  },
   {
     id: 'cosmetics-companies-side',
     page: '/ייעוץ-עסקי-לקוסמטיקאיות/',
@@ -2029,6 +2053,31 @@ export const blockInserts = [
   <text class="diagram__note" x="140" y="518" text-anchor="middle">סוגרים 1 מכל 8</text>
   <text class="diagram__note" x="140" y="548" text-anchor="middle">לקוח עולה 8 לידים</text>
 </svg>`,
+      },
+    ],
+  },
+  /* A photo from the same shoot as lib/portraits.mjs, sent by Tomer on
+   * 17.12.2026: Elad at a table with two people, pointing at a chart on a
+   * laptop. Every other photo of him is a portrait; this is the only one of
+   * him working with someone, so it goes where the page says the business
+   * owner holds the half of the data the ad platform cannot see.
+   *
+   * Not a portrait frame: it is a landscape scene and takes the column width.
+   * No caption, and the alt says only what is in the frame. Who the two
+   * people are, and what the chart shows, was not supplied, so neither is
+   * named. Must come after 'ppc-lead-ceiling', whose paragraph it anchors on. */
+  {
+    id: 'ppc-meeting-photo',
+    page: '/שיווק-ממומן/',
+    after: /^כל המדדים ברשימה הזו נעצרים בליד/,
+    why: 'תמונה של אלעד בפגישה מול מסך עם גרף, בנקודה שבה העמוד אומר שאת חצי הנתונים רואה רק בעל העסק',
+    blocks: [
+      {
+        type: 'image',
+        src: '/assets/images/elad/elad-shurati-meeting.jpg',
+        alt: 'אלעד שורתי יושב ליד שולחן עם שני אנשים ומצביע על גרף במסך של מחשב נייד',
+        width: 1448,
+        height: 1086,
       },
     ],
   },
