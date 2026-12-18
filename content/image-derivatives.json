@@ -2902,5 +2902,68 @@
    "url": "/assets/derived/6b40efe6-1024.jpg",
    "bytes": 90626
   }
+ },
+ "/assets/images/פרוייקטים ולקוחות/פרוייקט 19 - ניר טולדנו אוסטאופת.png": {
+  "width": 1505,
+  "height": 728,
+  "webp": [
+   {
+    "w": 400,
+    "url": "/assets/derived/bc8d9319-400.webp",
+    "bytes": 11072
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/bc8d9319-700.webp",
+    "bytes": 23938
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/bc8d9319-1000.webp",
+    "bytes": 35830
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/bc8d9319-1400.webp",
+    "bytes": 52618
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/bc8d9319-1505.webp",
+    "bytes": 57570
+   }
+  ],
+  "avif": [
+   {
+    "w": 400,
+    "url": "/assets/derived/bc8d9319-400.avif",
+    "bytes": 7658
+   },
+   {
+    "w": 700,
+    "url": "/assets/derived/bc8d9319-700.avif",
+    "bytes": 16743
+   },
+   {
+    "w": 1000,
+    "url": "/assets/derived/bc8d9319-1000.avif",
+    "bytes": 25600
+   },
+   {
+    "w": 1400,
+    "url": "/assets/derived/bc8d9319-1400.avif",
+    "bytes": 39844
+   },
+   {
+    "w": 1505,
+    "url": "/assets/derived/bc8d9319-1505.avif",
+    "bytes": 42514
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "url": "/assets/derived/bc8d9319-1400.jpg",
+   "bytes": 106768
+  }
  }
 }
