@@ -90,6 +90,101 @@ export const textRules = [
     expect: 2,
     why: 'הביטוי "מה זה סוכן AI" מ-Search Console, בכותרת שכבר שואלת אותו',
   },
+  /* ------------- 18.12.2026: the visible errors in the site report (part A)
+   * Each one was checked against the build before it was fixed. Left out on
+   * purpose, for a decision: the home page <title>, the /volume_up/ and
+   * truncated slugs, the "לייבואנים" slug, and the English headings on
+   * /סוגי-אסטרטגיות-שיווקיות/. Each of those is a change to what Google
+   * indexes, not a typo. */
+  {
+    id: 'insurance-cosmetics-leftover',
+    // The closing paragraph was copied from the cosmetics page. Only the noun
+    // is swapped - the sentence is otherwise Elad's.
+    find: /שאתם לא רק קוסמטיקאיות/g,
+    replace: 'שאתם לא רק סוכני ביטוח',
+    expect: 1,
+    why: 'שארית מעמוד הקוסמטיקאיות בסיכום של עמוד סוכני הביטוח',
+  },
+  {
+    id: 'insurance-feminine-address',
+    find: /הזמן שלכן שווה כסף!(?= אני רואה המון סוכני ביטוח)/g,
+    replace: 'הזמן שלכם שווה כסף!',
+    expect: 1,
+    why: 'פנייה בלשון נקבה שעברה מעמוד הקוסמטיקאיות, בעמוד שכולו בלשון זכר',
+  },
+  {
+    id: 'warning-signs-alt',
+    // Same diagram on the cosmetics and insurance pages; it is generic, so it
+    // stays on both. The alt now says what the picture shows.
+    find: /סימני אזהרה בעסק - visual/g,
+    replace: 'סימני אזהרה בעסק: בעיות תפעוליות, בעיות פיננסיות, קבלת החלטות ואי ודאות אסטרטגית',
+    expect: 2,
+    why: 'טקסט חלופי עם שם קובץ באנגלית במקום תיאור התמונה',
+  },
+  {
+    id: 'home-yeilut',
+    find: /צמיחה ייעילות/g,
+    replace: 'צמיחה, יעילות',
+    expect: 2,
+    why: 'שגיאת כתיב בכותרת H2 בעמוד הבית ("ייעילות")',
+  },
+  {
+    id: 'home-astrategya',
+    find: /אסטרטגייה/g,
+    replace: 'אסטרטגיה',
+    expect: 1,
+    why: 'שגיאת כתיב בכרטיס השירות בעמוד הבית',
+  },
+  {
+    id: 'home-converting-sites',
+    find: /שהופכים לקוחות לממירים/g,
+    replace: 'שהופכים גולשים ללקוחות',
+    expect: 1,
+    why: 'המשפט היה הפוך: גולשים הופכים ללקוחות, לא לקוחות לממירים',
+  },
+  {
+    id: 'projects-matbayev',
+    find: /מועלם מטייב/g,
+    replace: 'מועלם מטבייב',
+    expect: 3,
+    why: 'שם הלקוח נכתב בלי ב בעמוד הפרויקטים; בשאר האתר הוא נכון',
+  },
+  {
+    id: 'projects-misrad',
+    find: /לשמרד עורכי דין/g,
+    replace: 'למשרד עורכי דין',
+    expect: 2,
+    why: 'שגיאת הקלדה בעמוד הפרויקטים',
+  },
+  {
+    id: 'lawyers-not-a-service',
+    /*
+     * "ייעוץ עסקי עריכת דין עם המשרד שלי אינו שירות תנאי אלה חובה!" - the
+     * words are all there, out of order. Rebuilt from them with the least
+     * change: "אלה" was "אלא", and the subject is the law office, which the
+     * paragraph before is about.
+     */
+    find: /ייעוץ עסקי עריכת דין עם המשרד שלי אינו שירות תנאי אלה חובה!/g,
+    replace: 'ייעוץ עסקי למשרד עורכי דין אינו עוד שירות, אלא תנאי חובה!',
+    expect: 1,
+    why: 'משפט שבור בעמוד לעורכי דין',
+  },
+  {
+    id: 'doctors-vets-heading',
+    // The report said the heading had no content under it. It does; only the
+    // grammar was wrong.
+    find: /לווטרינרים שונה וייעוץ לרופאים/g,
+    replace: 'לווטרינרים שונה מייעוץ לרופאים',
+    expect: 2,
+    why: '"שונה וייעוץ" במקום "שונה מייעוץ" בכותרת בעמוד לרופאים',
+  },
+  {
+    id: 'brand-suffix-space',
+    find: /אלעד- יועץ/g,
+    replace: 'אלעד - יועץ',
+    expect: 66,
+    why: 'רווח חסר בסיומת המותג של כותרות הבלוג, הארכיונים והפרויקטים',
+  },
   /* ------------------------------ inbound links to authored pages (9א) */
   {
     id: 'inbound-family-business-from-brokerage',

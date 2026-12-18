@@ -649,7 +649,7 @@ const main = async () => {
           <div class="work" style="margin-block-start:2.25rem">
             ${cards}
           </div>
-          <p class="work-hint">${icons.arrow.replace('<svg', '<svg width="15" height="15"')}<span>החליקו לצפייה בכל הפרוייקטים</span></p>
+          <p class="work-hint">${icons.arrow.replace('<svg', '<svg width="15" height="15"')}<span>החליקו לצפייה בכל הפרויקטים</span></p>
         </div>
       </section>`
     },
@@ -771,7 +771,7 @@ const main = async () => {
       { label: 'אודות', href: '/אודות/' },
       { label: 'בלוג עסקי', href: '/category/בלוג-עסקי-מקצועי/' },
       { label: 'שאלות ותשובות', href: '/qa/' },
-      { label: 'פרוייקטים', href: '/פרוייקטים/' },
+      { label: 'פרויקטים', href: '/פרוייקטים/' },
       { label: 'צרו קשר', href: '/צרו-קשר/' },
     ],
   }
