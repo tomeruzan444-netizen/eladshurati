@@ -961,6 +961,59 @@ async function buildAssets() {
   }
 }
 
+/**
+ * /llms.txt, in the llmstxt.org format: a markdown map of the site for AI
+ * engines (ChatGPT, Claude, Perplexity, Gemini, Grok). Built from the same page
+ * list as the sitemap, so a new page appears in both on the next build and no
+ * page can be listed here and missing there. Titles are each page's H1, the
+ * summaries its meta description; the intro states only what the site already
+ * says about Elad. 18.12.2026.
+ */
+function llmsTxt(pages) {
+  const NL = '\n'
+  const at = (p) => decodeURIComponent(p.seo.path)
+  const ABOUT = ['/', '/אודות/', '/צרו-קשר/', '/qa/']
+  const LEGAL = ['/מדיניות-פרטיות/', '/תנאי-שימוש/', '/הצהרת-נגישות/', '/פרוייקטים/']
+  const clean = (s = '') => String(s).replace(/[\u200b-\u200f\u2060]/g, '').replace(/\s+/g, ' ').trim()
+  const fromTitle = (p) => clean(p.seo.title.split(/ \| | - אלעד/)[0])
+  const titleOf = (p) => {
+    if (p.type === 'client') return clean(p.project?.name || p.seo.title.split(' | ')[0])
+    if (at(p) === '/') return 'עמוד הבית'
+    // Contact, archives and legal pages carry a slogan as H1; their <title> names them.
+    if (p.type === 'category' || [...ABOUT, ...LEGAL].includes(at(p))) return fromTitle(p)
+    const h1 = p.blocks?.find((b) => b.type === 'heading' && b.level === 1)?.text || p.h1
+    return clean(h1 || p.seo.title.split(/ \| | - אלעד/)[0])
+  }
+  const line = (p) => {
+    const d = clean(p.seo.description)
+    return `- [${titleOf(p)}](${p.seo.url})${d ? `: ${d}` : ''}`
+  }
+  const section = (heading, list) => (list.length ? `## ${heading}${NL}${NL}${list.map(line).join(NL)}${NL}` : '')
+
+  const byPath = (list) => list.map((u) => pages.find((p) => at(p) === u)).filter(Boolean)
+  const used = new Set([...ABOUT, ...LEGAL])
+  const byTitle = (x, y) => titleOf(x).localeCompare(titleOf(y), 'he')
+  const services = pages.filter((p) => p.type === 'page' && !used.has(at(p))).sort(byTitle)
+  const posts = pages.filter((p) => p.type === 'post' && !used.has(at(p))).sort(byTitle)
+  const clients = pages.filter((p) => p.type === 'clients-index' || p.type === 'client')
+  const archives = pages.filter((p) => p.type === 'category')
+
+  return (
+    `# ${site.name}: ייעוץ עסקי ודיגיטלי לעסקים ולחברות${NL}${NL}` +
+    `> האתר של אלעד שורתי, יועץ עסקי ומומחה לשיווק, דיגיטל ובינה מלאכותית. ` +
+    `הוא מלווה עסקים קטנים ובינוניים וחברות באסטרטגיה עסקית ושיווקית, שיווק ממומן, ` +
+    `בניית אתרים, הכשרת אנשי מכירות ופיתוח עסקי. התוכן כתוב בעברית, בגוף ראשון, ` +
+    `מתוך העבודה שלו עם בעלי עסקים.${NL}${NL}` +
+    `Business and digital consulting for Israeli small and medium businesses, by Elad Shurati. All content is in Hebrew.${NL}${NL}` +
+    `- טלפון: ${site.phone}${NL}- אימייל: ${site.email}${NL}- מפת האתר: ${site.origin}/sitemap_index.xml${NL}${NL}` +
+    section('על אלעד ויצירת קשר', byPath(ABOUT)) + NL +
+    section('ייעוץ עסקי ושיווק לפי תחום ושירות', services) + NL +
+    section('מאמרים ומדריכים', posts) + NL +
+    section('לקוחות', clients) + NL +
+    section('Optional', [...archives, ...byPath(LEGAL)])
+  ).replace(/\n{3,}/g, NL + NL)
+}
+
 async function writeSitemapAndMap(pages) {
   // Rank Math published an index plus one child sitemap per post type, and
   // Search Console has been polling those exact URLs for years. Reproduce the
@@ -1026,7 +1079,18 @@ async function writeSitemapAndMap(pages) {
   ]
   // The live robots.txt grants the AI crawlers explicit access — that is how
   // the site earns citations in AI answers. Carry the blocks over as they are.
-  const blocks = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', '*'].map(
+  // 18.12.2026: the other AI engines are named too - Claude, Perplexity,
+  // Gemini (Google-Extended), Apple Intelligence. `*` already let them in; an
+  // explicit group says so on purpose, and keeps one of them from inheriting a
+  // future rule written for someone else. xAI publishes no crawler token, so
+  // Grok reads the `*` group.
+  const AI_AGENTS = [
+    'OAI-SearchBot', 'ChatGPT-User', 'GPTBot',
+    'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
+    'PerplexityBot', 'Perplexity-User',
+    'Google-Extended', 'Applebot-Extended',
+  ]
+  const blocks = [...AI_AGENTS, '*'].map(
     (ua) => `User-agent: ${ua}${NL}Allow: /${NL}` + disallow.map((d) => `Disallow: ${d}`).join(NL) + NL
   )
   await writeFile(
@@ -1036,6 +1100,8 @@ async function writeSitemapAndMap(pages) {
       : `User-agent: *${NL}Disallow: /${NL}`,
     'utf8'
   )
+
+  if (indexable) await writeFile(path.join(OUT, 'llms.txt'), llmsTxt(pages), 'utf8')
 
   // URL inventory — the checklist for go-live: every live URL, unchanged.
   const rows = [['live_url', 'new_path', 'type', 'title', 'has_description', 'blocks']]
