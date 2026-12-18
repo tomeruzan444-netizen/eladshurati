@@ -764,6 +764,24 @@ export const blockDrops = [
  * re-crawl that rewrites the anchor cannot drop new copy in the wrong place.
  */
 export const blockInserts = [
+  /* /ייעוץ-עסקי-ליועצי-משכנתאות/ - inbound link (rule 9א) to the new page on
+   * real-estate brokers, 18.12.2026. A mortgage advisor and a broker meet the
+   * same buyer, so the paragraph is about that referral relationship, written
+   * from the advisor's side. No number, no claim about how many clients come
+   * through brokers. */
+  {
+    id: 'mortgage-advisors-to-brokers',
+    page: '/ייעוץ-עסקי-ליועצי-משכנתאות/',
+    after: /^אחר כך בונים ביחד תוכנית עבודה מדויקת/,
+    why: 'קישור נכנס לעמוד החדש על מתווכי נדל"ן, מתוך הקשר העסקי האמיתי: יועץ משכנתאות ומתווך פוגשים את אותו קונה',
+    blocks: [
+      {
+        type: 'richtext',
+        html: '<p>חלק מהתוכנית הזו נוגע כמעט תמיד במתווכים. יועץ משכנתאות ומתווך פוגשים את אותו קונה, לפעמים באותו שבוע. מתווך שעובד עם יועץ קבוע יודע מי מהקונים שלו מוכן באמת, והיועץ מקבל פניות שכבר יודעות מה הן רוצות. על הצד של המתווך, ולמה קונה מוכן חוסך לו סיורים מיותרים, כתבתי בעמוד על <a href="/ייעוץ-עסקי-למתווכי-נדלן/">ייעוץ עסקי למתווכי נדל"ן</a>.</p>',
+      },
+    ],
+  },
+
   /* /סוכני-ai/ - search phrases from Search Console, 16.12.2026: "בניית סוכן
    * ai" and "סוכני ai לעסקים" were not on the page. The page explains what an
    * agent is and what goes wrong, and never says where a business should
@@ -2446,6 +2464,10 @@ export const faqBlocks = [...faqBlocksA, ...faqBlocksB, ...faqBlocksC, ...faqBlo
  * הוא בדיוק אחד מסימני האזהרה של גוגל לתוכן שנכתב למנוע החיפוש.
  */
 export const lastmodFixes = {
+  '/ייעוץ-עסקי-ליועצי-משכנתאות/': {
+    lastmod: '2026-12-18T12:00:00+02:00',
+    why: 'פסקה חדשה על הקשר עם מתווכים, עם קישור לעמוד על ייעוץ עסקי למתווכי נדל"ן',
+  },
   '/ייעוץ-עסקי-לרופאים/': {
     lastmod: '2026-12-17T15:00:00+02:00',
     why: 'שני סקשנים חדשים: מה נבדק בפגישה הראשונה עם רופא, ותמחור הביקור והעבודה שאחריו',
