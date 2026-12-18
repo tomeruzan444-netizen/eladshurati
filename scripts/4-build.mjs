@@ -109,6 +109,11 @@ function homePage(page, ctx) {
   const moreCards = b.slice(19, 23).filter((x) => x.type === 'card')
   const closingHead = headings.find((h) => h.text?.includes('למנף'))
   const form = b.find((x) => x.type === 'form')
+  // Questions added through faqBlocks in lib/corrections.mjs, appended after
+  // the captured blocks together with their heading. 18.12.2026.
+  const faqIdx = b.findIndex((x) => x.type === 'faq')
+  const faq = faqIdx > -1 ? b[faqIdx] : null
+  const faqHead = faq && b[faqIdx - 1]?.type === 'heading' ? b[faqIdx - 1] : null
 
   return `
     <main id="main">
@@ -218,6 +223,16 @@ function homePage(page, ctx) {
       ${ctx.press || ''}
 
       ${ctx.reviews || ''}
+
+      ${faq ? `<section class="section" id="faq">
+        <div class="container">
+          <div class="sec-head reveal">
+            <span class="eyebrow">שאלות נפוצות</span>
+            <h2>${esc(faqHead?.text || 'שאלות ותשובות')}</h2>
+          </div>
+          <div class="faq-wrap home-faq reveal" style="margin-block-start:2.25rem">${renderFaq(faq)}</div>
+        </div>
+      </section>` : ''}
 
       <section class="section section--mist" id="contact">
         <div class="container contact-grid">

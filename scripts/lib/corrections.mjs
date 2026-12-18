@@ -17,6 +17,7 @@ import faqBlocksA from './faq-blocks/a.mjs'
 import faqBlocksB from './faq-blocks/b.mjs'
 import faqBlocksC from './faq-blocks/c.mjs'
 import faqBlocksD from './faq-blocks/d.mjs'
+import faqBlocksE from './faq-blocks/e.mjs'
 import { photos } from './portraits.mjs'
 
 const HEB = '֐-׿'
@@ -2426,8 +2427,10 @@ export const faqAdds = [
  *
  * התוכן עצמו נמצא ב-`scripts/lib/faq-blocks/*.mjs`, קובץ לכל קבוצת עמודים, כדי
  * שהקובץ הזה יישאר קריא. בלי מספרים, סיפורי לקוח או טענות רגולטוריות.
+ *
+ * 18.12.2026: עמוד הבית נוסף (`e.mjs`), עם 12 שאלות וכותרת משלו (`heading`).
  */
-export const faqBlocks = [...faqBlocksA, ...faqBlocksB, ...faqBlocksC, ...faqBlocksD]
+export const faqBlocks = [...faqBlocksA, ...faqBlocksB, ...faqBlocksC, ...faqBlocksD, ...faqBlocksE]
 
 /* ------------------------------------------- lastmod per page */
 
@@ -2809,13 +2812,16 @@ export function applyCorrections(captured) {
     if (entry.items.length < 8 || entry.items.length > 13) {
       throw new Error(`faqBlocks "${entry.id}": ${entry.items.length} questions; the request was 8-13.`)
     }
+    // The home page has neither anchor: homePage() in 4-build.mjs picks its
+    // blocks by index, so the FAQ is appended after them (shifting nothing) and
+    // that template places it before the closing contact section. 18.12.2026.
     const isEnd = (b) => b.type === 'template' || (b.type === 'heading' && /^שתפ/.test(b.text || ''))
-    const ends = p.blocks.flatMap((b, i) => (isEnd(b) ? [i] : []))
+    const ends = key === '/' ? [p.blocks.length] : p.blocks.flatMap((b, i) => (isEnd(b) ? [i] : []))
     if (!ends.length) throw new Error(`faqBlocks "${entry.id}": no end-of-body anchor on ${key}.`)
     const cut = ends[0]
     const blocks = [
       ...p.blocks.slice(0, cut),
-      { type: 'heading', level: 2, text: 'שאלות ותשובות' },
+      { type: 'heading', level: 2, text: entry.heading || 'שאלות ותשובות' },
       { type: 'faq', items: entry.items },
       ...p.blocks.slice(cut),
     ]

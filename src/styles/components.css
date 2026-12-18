@@ -1455,6 +1455,10 @@
 .faq__a > *:first-child {
   margin-block-start: 0;
 }
+/* The home page FAQ sits in a full-width container: keep its lines readable. */
+.home-faq {
+  max-width: 54rem;
+}
 
 /* ---------- link list ------------------------------------- */
 
