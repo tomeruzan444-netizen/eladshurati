@@ -91,6 +91,7 @@ through a blockInsert. Do not reuse one.
 | `/ייעוץ-עסקי-בראשון-לציון/` | a slope chart: two ranked columns joined by lines | the order the owner expects and the order customers report are not the same |
 | `/ייעוץ-עסקי-בגבעתיים/` | a network graph with one node removed | a regular connects the business to neighbours; when he stops coming, that link weakens too |
 | `/ייעוץ-עסקי-למתווכי-נדלן/` | a calendar strip: six month cells, the first third marked and cut by a dashed checkpoint | exclusivity on an apartment lasts six months at most, and it is decided in the first third, where the marketing actions must happen |
+| `/ניהול-מוניטין/` | a control spectrum: one axis from "you write it" to "others write it", four kinds of search result on it, the one tool under each | the further a result is from you, the fewer tools you have; a small business does its work at the reviews point |
 
 **This table is behind.** The authored pages added after it also took: a
 stock-and-flow (lawyers' business plan), stacked bars summing to a week
