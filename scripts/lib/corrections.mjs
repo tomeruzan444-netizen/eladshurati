@@ -859,6 +859,35 @@ export const blockDrops = [
  * re-crawl that rewrites the anchor cannot drop new copy in the wrong place.
  */
 export const blockInserts = [
+  /* Two inbound links (rule 9א) to the new page on patisseries, 22.12.2026.
+   * Both sit where the reader already meets a pastry supplier. The restaurants
+   * page addresses אתם, the catering page addresses אתה. No number and no
+   * claim about a client. */
+  {
+    id: 'restaurants-to-patisserie',
+    page: '/ייעוץ-עסקי-למסעדות/',
+    after: /^המסעדה המצליחה ביותר שליוויתי השנה/,
+    why: 'קישור נכנס לעמוד החדש על קונדיטוריה, מתוך ההחלטה אם להכין קינוחים במטבח או לקנות',
+    blocks: [
+      {
+        type: 'richtext',
+        html: '<p>בקינוחים יש החלטה נוספת: להכין במטבח שלכם או לקנות מקונדיטוריה. קנייה מבחוץ מפנה ידיים בשעות הלחץ, והעלות של כל מנה ידועה מראש. לפני שסוגרים עם ספק שווה להבין איך נראה השבוע שלו, ועל זה כתבתי בעמוד על <a href="/ייעוץ-עסקי-לקונדיטוריה/">ייעוץ עסקי לקונדיטוריה</a>.</p>',
+      },
+    ],
+  },
+  {
+    id: 'catering-to-patisserie',
+    page: '/ייעוץ-עסקי-לקייטרינג/',
+    after: /^זו נקודה שמייצרת שינוי כמעט מיידי/,
+    why: 'קישור נכנס לעמוד החדש על קונדיטוריה: ספק הקינוחים מתמודד עם אותה שאלה, אילו הזמנות לקבל',
+    blocks: [
+      {
+        type: 'richtext',
+        html: '<p>אותה שאלה עולה גם אצל ספק הקינוחים שלך. עוגה מעוצבת אחת יכולה לתפוס אצלו את הידיים שהיו אמורות להכין לך מגשים לאותו סוף שבוע. איך קובעים שם תקרה להזמנות, תמצא בעמוד על <a href="/ייעוץ-עסקי-לקונדיטוריה/">ניהול עסקי של קונדיטוריה</a>.</p>',
+      },
+    ],
+  },
+
   /* /ייעוץ-עסקי-ליועצי-משכנתאות/ - inbound link (rule 9א) to the new page on
    * real-estate brokers, 18.12.2026. A mortgage advisor and a broker meet the
    * same buyer, so the paragraph is about that referral relationship, written
@@ -2628,6 +2657,18 @@ for (const [page, why] of [
   const prev = lastmodFixes[page]
   lastmodFixes[page] = {
     lastmod: '2026-12-16T12:00:00+02:00',
+    why: (prev ? prev.why + '. ' : '') + why,
+  }
+}
+
+// 22.12.2026: שני העמודים שקיבלו פסקה עם קישור לעמוד החדש על קונדיטוריה.
+for (const [page, why] of [
+  ['/ייעוץ-עסקי-למסעדות/', '22.12: פסקה על קינוחים, להכין או לקנות'],
+  ['/ייעוץ-עסקי-לקייטרינג/', '22.12: פסקה על ספק הקינוחים'],
+]) {
+  const prev = lastmodFixes[page]
+  lastmodFixes[page] = {
+    lastmod: '2026-12-22T12:00:00+02:00',
     why: (prev ? prev.why + '. ' : '') + why,
   }
 }
