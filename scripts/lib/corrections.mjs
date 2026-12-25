@@ -859,6 +859,22 @@ export const blockDrops = [
  * re-crawl that rewrites the anchor cannot drop new copy in the wrong place.
  */
 export const blockInserts = [
+  /* Inbound link (rule 9א) to the new page on delicatessens, 25.12.2026. The
+   * importer sells to the shop by weight, and the shop sells less weight than
+   * it bought; that is why pack size matters to it. No number, no client. */
+  {
+    id: 'importers-to-deli',
+    page: '/ייעוץ-עסקי-לייבואנים/',
+    after: /^מהניסיון שלי, חברות שמשקיעות בפיתוח מערכות ניהול/,
+    why: 'קישור נכנס לעמוד החדש על מעדנייה: גודל היחידה שהיבואן מוכר קובע כמה משקל החנות תאבד',
+    blocks: [
+      {
+        type: 'richtext',
+        html: '<p>ביבוא מזון כדאי להסתכל גם על גודל היחידה. חנות קטנה שקונה גליל גבינה גדול מוכרת אותו לאט, וחלק מהמשקל מתייבש לפני שהגיע לקופה. יחידה קטנה יותר יכולה להתאים לה גם במחיר גבוה יותר לקילו. איך החשבון הזה נראה מהצד של החנות, בעמוד על <a href="/ייעוץ-עסקי-למעדנייה/">ייעוץ עסקי למעדנייה</a>.</p>',
+      },
+    ],
+  },
+
   /* Two inbound links (rule 9א) to the new page on patisseries, 22.12.2026.
    * Both sit where the reader already meets a pastry supplier. The restaurants
    * page addresses אתם, the catering page addresses אתה. No number and no
@@ -2669,6 +2685,15 @@ for (const [page, why] of [
   const prev = lastmodFixes[page]
   lastmodFixes[page] = {
     lastmod: '2026-12-22T12:00:00+02:00',
+    why: (prev ? prev.why + '. ' : '') + why,
+  }
+}
+
+// 25.12.2026: עמוד הייבואנים קיבל פסקה עם קישור לעמוד החדש על מעדנייה.
+for (const [page, why] of [['/ייעוץ-עסקי-לייבואנים/', '25.12: פסקה על גודל היחידה ביבוא מזון']]) {
+  const prev = lastmodFixes[page]
+  lastmodFixes[page] = {
+    lastmod: '2026-12-25T12:00:00+02:00',
     why: (prev ? prev.why + '. ' : '') + why,
   }
 }
