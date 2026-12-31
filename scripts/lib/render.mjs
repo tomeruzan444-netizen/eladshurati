@@ -185,7 +185,7 @@ export function footer(nav, groups, jsUrl = '/assets/js/site.js') {
           ${col('מידע', groups.info)}
         </div>
         <div class="footer__bar">
-          <p>© ${new Date().getFullYear()} ${esc(site.name)}. כל הזכויות שמורות.</p>
+          <p>© ${Math.max(2027, new Date().getFullYear())} ${esc(site.name)}. כל הזכויות שמורות.</p>
           <nav class="footer__legal" aria-label="מידע משפטי">
             <a href="/מדיניות-פרטיות/">מדיניות פרטיות</a>
             <a href="/תנאי-שימוש/">תנאי שימוש</a>
