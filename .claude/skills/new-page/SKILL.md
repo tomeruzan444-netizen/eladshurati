@@ -121,6 +121,9 @@ off the left.
 
 ## 7. Links in, not only out
 
+A new page also needs an entry in `scripts/lib/internal-links.mjs` (its label,
+its related list, and a place in `sectors`); the build stops without one.
+
 Rule 9א wants 1–3 contextual inbound links. A page that ships without them is
 born orphaned — the site already carries 28 such pages. Decide where the links
 come from and add them in the same change, through `blockInserts` if the source

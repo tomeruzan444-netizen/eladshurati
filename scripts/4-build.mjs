@@ -17,6 +17,7 @@ import {
   clientPath, clientPage, clientsIndexPage, clientSeo, clientsIndexSeo,
 } from './lib/clients.mjs'
 import { applyCorrections } from './lib/corrections.mjs'
+import { labels, related as relatedMap, sectors, checkLinks, applyInText, pathOf } from './lib/internal-links.mjs'
 import { testimonials, clips } from './lib/testimonials.mjs'
 import { press } from './lib/press.mjs'
 import { reviews, reviewBadge } from './lib/reviews.mjs'
@@ -194,6 +195,8 @@ function homePage(page, ctx) {
         </div>
       </section>` : ''}
 
+      ${ctx.sectorLinks()}
+
       ${ctx.work()}
 
       ${beliefs.length ? `<section class="section">
@@ -263,7 +266,6 @@ function landingPage(page, ctx) {
     else lead = ''
   }
 
-  const related = b.filter((x) => x.type === 'template').flatMap((x) => x.links || [])
   const body = b.filter((x) => x.type !== 'template' && x.type !== 'postlist' && x.type !== 'form')
   const form = page.blocks.find((x) => x.type === 'form')
 
@@ -288,17 +290,7 @@ function landingPage(page, ctx) {
         </div>
       </section>
 
-      ${related.length ? `<section class="section section--tight section--mist">
-        <div class="container">
-          <div class="sec-head reveal"><span class="eyebrow">להמשך קריאה</span><h2 style="font-size:var(--step-3)">מאמרים נוספים</h2></div>
-          <ul class="linklist" style="margin-block-start:1.5rem">
-            ${[...new Map(related.map((l) => [l.href, l])).values()]
-              .map((l) => `<li><a href="${esc(hrefFor(l.href))}">${esc(ctx.titleFor(l.href) || l.text)}</a></li>`)
-              .filter(Boolean)
-              .join('')}
-          </ul>
-        </div>
-      </section>` : ''}
+      ${ctx.relatedLinks(page)}
 
       ${form ? `<section class="section section--mist" id="contact">
         <div class="container contact-grid">
@@ -337,7 +329,6 @@ function contactPage(page, ctx) {
   const rest = b.filter(
     (x) => !used.has(x) && x.type !== 'template' && x.type !== 'postlist'
   )
-  const related = b.filter((x) => x.type === 'template').flatMap((x) => x.links || [])
 
   return `
     <div class="progress" aria-hidden="true"></div>
@@ -364,17 +355,7 @@ function contactPage(page, ctx) {
         </div>
       </section>` : ''}
 
-      ${related.length ? `<section class="section section--tight section--mist">
-        <div class="container">
-          <div class="sec-head reveal"><span class="eyebrow">להמשך קריאה</span><h2 style="font-size:var(--step-3)">מאמרים נוספים</h2></div>
-          <ul class="linklist" style="margin-block-start:1.5rem">
-            ${[...new Map(related.map((l) => [l.href, l])).values()]
-              .map((l) => `<li><a href="${esc(hrefFor(l.href))}">${esc(ctx.titleFor(l.href) || l.text)}</a></li>`)
-              .filter(Boolean)
-              .join('')}
-          </ul>
-        </div>
-      </section>` : ''}
+      ${ctx.relatedLinks(page)}
     </main>`
 }
 
@@ -416,6 +397,7 @@ function postPage(page, ctx) {
           ${renderFlow(body, ctx)}
         </div>
       </article>
+      ${ctx.relatedLinks(page)}
       ${ctx.latestPosts('עוד מהבלוג')}
       ${ctaSection(page.cta)}
     </main>`
@@ -445,6 +427,40 @@ function archivePage(page, ctx) {
 }
 
 /* ------------------------------------------------------------------ build */
+
+/**
+ * Two gaps in the captured metadata, filled only where they are empty.
+ *
+ * BreadcrumbList: the breadcrumb is on screen on every page, and 62 pages did
+ * not say so in the schema. Same trail as the visible one.
+ * og:image: 25 pages shared to WhatsApp or Facebook with no picture. They get
+ * the first picture in the page's own body, or Elad's photo. 31.12.2026.
+ */
+function completeSeo(pages) {
+  const FALLBACK = `${site.origin}/assets/images/2025/01/${encodeURIComponent('אלעד')}.jpg`
+  const abs = (src) => (/^https?:/.test(src) ? src : site.origin + encodeURI(decodeURI(src)))
+  for (const p of pages) {
+    const { seo } = p
+    if (seo.og && !seo.og.image) {
+      const img = (p.blocks || []).find((b) => b.type === 'image' && b.src && !/gstatic|\.svg/.test(b.src))
+      seo.og.image = img && seo.path !== '/' ? abs(img.src) : FALLBACK
+      if (seo.twitter && !seo.twitter.image) seo.twitter.image = seo.og.image
+    }
+    if (seo.path === '/' || JSON.stringify(seo.jsonld || []).includes('"BreadcrumbList"')) continue
+    const h1 = p.blocks?.find((b) => b.type === 'heading' && b.level === 1)?.text || seo.title
+    const trail = [{ name: 'עמוד הבית', item: `${site.origin}/` }]
+    if (p.type === 'post') trail.push({ name: 'בלוג עסקי', item: `${site.origin}${encodeURI('/category/בלוג-עסקי-מקצועי/')}` })
+    trail.push({ name: stripTags(h1), item: seo.url })
+    seo.jsonld = [
+      ...(seo.jsonld || []),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: trail.map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
+      },
+    ]
+  }
+}
 
 const main = async () => {
   // The capture stays untouched on disk; the fixes are a named, counted layer
@@ -493,6 +509,9 @@ const main = async () => {
   // because the same list covers both. See lib/portraits.mjs. 12.12.2026.
   const { applyPortraits } = await import('./lib/portraits.mjs')
   const portraitsPlaced = applyPortraits(pages)
+  checkLinks(pages)
+  const inTextLinks = applyInText(pages)
+  completeSeo(pages)
   const nav = await read('nav.json')
   const manifestList = await read('media-manifest.json')
   const altMap = existsSync(path.join(ROOT, 'content', 'media-alt.json')) ? await read('media-alt.json') : {}
@@ -604,6 +623,47 @@ const main = async () => {
       if (!target) return ''
       const h1 = target.blocks.find((b) => b.type === 'heading' && b.level === 1)
       return h1?.text || target.seo.title || ''
+    },
+    /**
+     * The list at the end of a page. Curated per page in lib/internal-links.mjs
+     * - it used to be the captured template block, the same three blog posts
+     * everywhere. A target the body already links to is left out. 31.12.2026.
+     */
+    relatedLinks(page) {
+      const key = decodeURIComponent(page.seo.path).replace(/^\/|\/$/g, '')
+      const body = decodeURIComponent(
+        JSON.stringify(page.blocks.filter((x) => x.type !== 'template')).replace(/%(?![0-9a-f]{2})/gi, '%25')
+      )
+      const list = (relatedMap[key] || []).filter((k) => !body.includes(`href=\\"${pathOf(k)}\\"`)).slice(0, 6)
+      if (!list.length) return ''
+      return `<section class="section section--tight section--mist">
+        <div class="container">
+          <div class="sec-head reveal"><span class="eyebrow">להמשך קריאה</span><h2 style="font-size:var(--step-3)">עמודים קשורים</h2></div>
+          <ul class="linklist" style="margin-block-start:1.5rem">
+            ${list.map((k) => `<li><a href="${esc(pathOf(k))}">${esc(labels[k] || ctx.titleFor(pathOf(k)))}</a></li>`).join('')}
+          </ul>
+        </div>
+      </section>`
+    },
+    /** Home page: every sector and service page, one click from the strongest page. */
+    sectorLinks() {
+      return `<section class="section" id="sectors">
+        <div class="container">
+          <div class="sec-head reveal">
+            <span class="eyebrow">תחומי ליווי</span>
+            <h2>${esc(sectors.heading)}</h2>
+            <p class="sectors__lead">${sectors.lead}</p>
+          </div>
+          <div class="sectors">
+            ${sectors.groups
+              .map(([name, keys]) => `<div class="sectors__group">
+              <h3>${esc(name)}</h3>
+              <ul>${keys.map((k) => `<li><a href="${esc(pathOf(k))}">${esc(labels[k])}</a></li>`).join('')}</ul>
+            </div>`)
+              .join('\n            ')}
+          </div>
+        </div>
+      </section>`
     },
     /** Portfolio: brand-coloured tiles, each holding a browser frame. */
     work() {
@@ -911,6 +971,7 @@ const main = async () => {
   )
   console.log(`built ${written} pages -> site/ (${authored.length} authored)`)
   console.log(`       ${portraitsPlaced} pages given a photo of Elad`)
+  console.log(`       ${inTextLinks} in-text internal links`)
   console.log(`       ${copied} assets copied (${(bytes / 1048576).toFixed(1)} MB), sitemap.xml, robots.txt, url-map.csv`)
   console.log(`       ${cssUrl}  ${jsUrl}`)
   for (const t of railTruncated) console.log(`       rail truncated: ${t}`)

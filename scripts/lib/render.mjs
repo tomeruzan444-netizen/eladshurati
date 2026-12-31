@@ -463,7 +463,7 @@ export function renderFlow(blocks, ctx) {
  * authored opinion, and Google's wording is "where one might be expected".
  */
 export function byline() {
-  return `<p class="byline">מאת <a class="byline__name" href="/אודות/" rel="author">אלעד שורתי</a> <span class="byline__role">יועץ עסקי ומומחה שיווק, דיגיטל ובינה מלאכותית</span></p>`
+  return `<p class="byline">מאת <a class="byline__name" href="/אודות/" rel="author">אלעד שורתי</a> <span class="byline__role"><a href="/">יועץ עסקי</a> ומומחה שיווק, דיגיטל ובינה מלאכותית</span></p>`
 }
 
 /* ------------------------------------------------------------ crumbs/cta */
